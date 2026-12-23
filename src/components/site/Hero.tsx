@@ -5,7 +5,6 @@ import { ChevronDown } from "lucide-react";
 export default function Hero() {
   return (
     <section className="relative flex min-h-[70vh] w-full items-center overflow-hidden md:min-h-[90vh]">
-      {/* TODO: replace with the real hero-running image */}
       <Image
         src="/images/hero-running.jpg"
         alt=""

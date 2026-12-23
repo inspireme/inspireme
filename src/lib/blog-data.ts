@@ -21,7 +21,7 @@ export const blogPosts: BlogPost[] = [
       "When there is no support crew and no crowd at kilometer 74, motivation disappears—and what remains is the quality of the promises you keep to yourself.",
     readingTime: "6 min read",
     date: "Dec 12, 2026",
-    thumbnail: "/images/blog-featured.jpg",
+    thumbnail: "/images/hero-running.jpg",
     content: [
       "There is a point in a long effort when motivation stops being useful. The mind is tired, the body is negotiating, and the work has become simple: keep the next promise.",
       "Endurance teaches that progress rarely feels dramatic. It is built through pacing, hydration, honest self-talk, and the willingness to remain present when the finish is still far away.",
@@ -50,7 +50,7 @@ export const blogPosts: BlogPost[] = [
       "Why audiences connect with grounded presence far more than rehearsed perfection on stage.",
     readingTime: "4 min read",
     date: "Nov 14, 2026",
-    thumbnail: "/images/blog-speaking.jpg",
+    thumbnail: "/images/achievement-speaking.jpg",
     content: [
       "Clear speaking begins with a clear message. When the speaker stops trying to appear impressive, attention can move toward what the audience genuinely needs.",
       "Presence is practiced through preparation, breath, deliberate pauses, and a willingness to speak as a human rather than a performance.",

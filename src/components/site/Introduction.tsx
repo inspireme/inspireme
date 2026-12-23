@@ -8,10 +8,9 @@ export default function Introduction() {
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-6 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <div className="overflow-hidden rounded-md border border-border/60 bg-secondary/20">
-            {/* TODO: replace with the real portrait image */}
             <Image
               src="/images/introduction.jpg"
-              alt="Portrait of the founder of Inspire Me Coaching Community"
+              alt="Stock portrait illustrating the coaching journey"
               width={900}
               height={1200}
               sizes="(max-width: 1024px) 100vw, 42vw"

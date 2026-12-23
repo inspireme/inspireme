@@ -1,9 +1,17 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+const adminPathHeader = "x-admin-pathname";
+
+function continueRequest(request: NextRequest) {
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set(adminPathHeader, request.nextUrl.pathname);
+  return NextResponse.next({ request: { headers: requestHeaders } });
+}
+
 export async function proxy(request: NextRequest) {
   if (request.nextUrl.pathname === "/admin/login") {
-    return NextResponse.next();
+    return continueRequest(request);
   }
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -13,7 +21,7 @@ export async function proxy(request: NextRequest) {
     throw new Error("Missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY.");
   }
 
-  let response = NextResponse.next({ request });
+  let response = continueRequest(request);
   const supabase = createServerClient(url, anonKey, {
     cookies: {
       getAll() {
@@ -23,7 +31,7 @@ export async function proxy(request: NextRequest) {
         for (const { name, value } of cookiesToSet) {
           request.cookies.set(name, value);
         }
-        response = NextResponse.next({ request });
+        response = continueRequest(request);
         for (const { name, value, options } of cookiesToSet) {
           response.cookies.set(name, value, options);
         }

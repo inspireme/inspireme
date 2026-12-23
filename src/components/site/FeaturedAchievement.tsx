@@ -55,10 +55,9 @@ export default function FeaturedAchievement() {
 
         <div className="order-1 lg:col-span-6 lg:order-2">
           <div className="overflow-hidden rounded-md border border-border/60 bg-secondary/20">
-            {/* TODO: replace with the real 100 km achievement image */}
             <Image
-              src="/images/achievement.jpg"
-              alt="Endurance runner on a Dubai road"
+              src="/images/hero-running.jpg"
+              alt="Runners training outdoors at dawn"
               width={1200}
               height={900}
               sizes="(max-width: 1024px) 100vw, 50vw"

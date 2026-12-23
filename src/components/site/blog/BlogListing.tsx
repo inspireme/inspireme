@@ -44,7 +44,7 @@ export default function BlogListing() {
               <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
                 <div className="overflow-hidden rounded-md border border-border/60 lg:col-span-6">
                   {/* TODO: replace with a real featured article thumbnail */}
-                  <Image src={featured.thumbnail} alt="Endurance runner on an open Dubai highway" width={1200} height={900} className="aspect-[4/3] w-full object-cover" />
+                  <Image src={featured.thumbnail} alt="Runners training outdoors at dawn" width={1200} height={900} className="aspect-[4/3] w-full object-cover" />
                 </div>
                 <div className="flex flex-col gap-4 lg:col-span-6">
                   <p className="text-xs font-semibold uppercase tracking-[0.8px] text-foreground/60">Featured · {featured.category} · {featured.date} · {featured.readingTime}</p>

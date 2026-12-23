@@ -56,8 +56,7 @@ export default function AchievementTabs() {
           <div className="mx-auto flex max-w-7xl flex-col gap-12 px-6">
             <div className="grid grid-cols-1 items-center gap-8 border-b border-border/50 pb-12 lg:grid-cols-12">
               <div className="overflow-hidden rounded-md border border-border/60 lg:col-span-7">
-                {/* TODO: replace with a real speaking image */}
-                <Image src="/images/achievement-speaking.jpg" alt="Speaker addressing an audience" width={1200} height={675} className="aspect-[16/9] w-full object-cover" />
+                <Image src="/images/achievement-speaking.jpg" alt="Microphone in a softly lit auditorium" width={1200} height={675} className="aspect-[16/9] w-full object-cover" />
               </div>
               <div className="lg:col-span-5">
                 <p className="text-xs font-semibold uppercase tracking-[0.8px] text-foreground/60">Keynotes &amp; Talks</p>
@@ -90,8 +89,7 @@ export default function AchievementTabs() {
             <article className="rounded-md border border-border bg-background p-8">
               <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
                 <div className="overflow-hidden rounded-md border border-border/60 lg:col-span-6">
-                  {/* TODO: replace with the real 100 km run image */}
-                  <Image src="/images/achievement-running.jpg" alt="Self-supported endurance run in Dubai" width={1200} height={900} className="aspect-[4/3] w-full object-cover" />
+                  <Image src="/images/hero-running.jpg" alt="Runners training outdoors at dawn" width={1200} height={900} className="aspect-[4/3] w-full object-cover" />
                 </div>
                 <div className="flex flex-col gap-6 lg:col-span-6">
                   <span className="w-fit rounded-sm bg-primary/25 px-3 py-1 text-xs font-semibold uppercase tracking-[0.8px]">Featured Milestone · Details TBD</span>
@@ -111,8 +109,7 @@ export default function AchievementTabs() {
               <h3 className="[font-family:var(--font-playfair),Georgia,serif] text-[28px] font-medium">Endurance Timeline</h3>
               <article className="grid grid-cols-1 items-center gap-8 rounded-md border border-background/20 bg-foreground p-8 text-background lg:grid-cols-12">
                 <div className="overflow-hidden rounded-md border border-background/20 lg:col-span-5">
-                  {/* TODO: replace with Jebel Jais image */}
-                  <Image src="/images/achievement-upcoming.jpg" alt="Jebel Jais mountain trail" width={800} height={450} className="aspect-[16/9] w-full object-cover" />
+                  <Image src="/images/achievement-upcoming.jpg" alt="Mountain road through a rocky desert landscape" width={800} height={450} className="aspect-[16/9] w-full object-cover" />
                 </div>
                 <div className="lg:col-span-7">
                   <span className="rounded-sm border border-primary/40 px-3 py-1 text-xs font-semibold uppercase text-primary">Upcoming · Planned Challenge</span>

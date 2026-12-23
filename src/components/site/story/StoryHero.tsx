@@ -18,10 +18,9 @@ export default function StoryHero() {
 
         <div className="lg:col-span-5">
           <div className="overflow-hidden rounded-md border border-border/60 bg-secondary/20">
-            {/* TODO: replace with the real editorial portrait */}
             <Image
               src="/images/story-portrait.jpg"
-              alt="Editorial portrait of the Inspire Me Coaching Community founder"
+              alt="Editorial stock portrait representing the coaching journey"
               width={900}
               height={1200}
               sizes="(max-width: 1024px) 100vw, 42vw"
