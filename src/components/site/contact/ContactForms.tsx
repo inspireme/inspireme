@@ -116,11 +116,12 @@ export default function ContactForms({ program }: { program?: string }) {
           program: values.area,
           message: values.note,
           website: values.website,
+          source_page: window.location.pathname,
         }),
       });
 
-      const result = (await response.json()) as { error?: string };
-      if (!response.ok) {
+      const result = (await response.json()) as { ok?: boolean; error?: string };
+      if (!response.ok || !result.ok) {
         setSubmissionError(result.error ?? "We couldn’t send your enquiry. Please try again.");
         return;
       }
@@ -151,11 +152,12 @@ export default function ContactForms({ program }: { program?: string }) {
           topic: values.topic,
           message: values.message,
           website: values.website,
+          source_page: window.location.pathname,
         }),
       });
 
-      const result = (await response.json()) as { error?: string };
-      if (!response.ok) {
+      const result = (await response.json()) as { ok?: boolean; error?: string };
+      if (!response.ok || !result.ok) {
         setSubmissionError(result.error ?? "We couldn’t send your enquiry. Please try again.");
         return;
       }
@@ -182,10 +184,10 @@ export default function ContactForms({ program }: { program?: string }) {
         </div>
 
         {submitted === "consultation" && active === "consultation" && (
-          <p className="mt-6 rounded-sm border border-border bg-[#EAE5DA]/60 p-4 text-sm">We’ll be in touch within 24 hours.</p>
+          <p className="mt-6 rounded-sm border border-border bg-[#EAE5DA]/60 p-4 text-sm">We&apos;ll be in touch within 24 hours.</p>
         )}
         {submitted === "speaking" && active === "speaking" && (
-          <p className="mt-6 rounded-sm border border-border bg-[#EAE5DA]/60 p-4 text-sm">We’ll be in touch within 24 hours.</p>
+          <p className="mt-6 rounded-sm border border-border bg-[#EAE5DA]/60 p-4 text-sm">We&apos;ll be in touch within 24 hours.</p>
         )}
         {submissionError && (
           <p role="alert" className="mt-6 rounded-sm border border-red-300 bg-red-50 p-4 text-sm text-red-800">

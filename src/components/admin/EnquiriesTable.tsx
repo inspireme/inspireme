@@ -2,11 +2,22 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { enquiryStatuses, enquiryTypes, type Enquiry } from "@/lib/enquiries";
 
 function formatDate(value: string) {
   return new Intl.DateTimeFormat("en", { dateStyle: "medium" }).format(new Date(value));
+}
+
+function StatusBadge({ status }: { status: Enquiry["status"] }) {
+  const styles: Record<Enquiry["status"], string> = {
+    new: "bg-[#A3A380]/25 text-[#53533F]",
+    contacted: "bg-blue-100 text-blue-800",
+    converted: "bg-green-100 text-green-800",
+    closed: "bg-stone-200 text-stone-700",
+  };
+
+  return <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium capitalize ${styles[status]}`}>{status}</span>;
 }
 
 function EnquiryRow({ enquiry }: { enquiry: Enquiry }) {
@@ -51,12 +62,13 @@ function EnquiryRow({ enquiry }: { enquiry: Enquiry }) {
       <td className="px-4 py-4 capitalize">{enquiry.type}</td>
       <td className="px-4 py-4 whitespace-nowrap">{formatDate(enquiry.created_at)}</td>
       <td className="px-4 py-4">
+        <StatusBadge status={status} />
         <label className="sr-only" htmlFor={`enquiry-status-${enquiry.id}`}>Status for {enquiry.name}</label>
         <select
           id={`enquiry-status-${enquiry.id}`}
           value={status}
           onChange={(event) => setStatus(event.target.value as Enquiry["status"])}
-          className="rounded-md border border-[#D5D1C7] bg-[#F5F1E8] px-2.5 py-2 text-sm capitalize"
+          className="mt-2 block rounded-md border border-[#D5D1C7] bg-[#F5F1E8] px-2.5 py-2 text-sm capitalize"
         >
           {enquiryStatuses.map((option) => <option key={option} value={option}>{option}</option>)}
         </select>
@@ -90,11 +102,28 @@ function EnquiryRow({ enquiry }: { enquiry: Enquiry }) {
 }
 
 export default function EnquiriesTable({ enquiries }: { enquiries: Enquiry[] }) {
-  const [type, setType] = useState("");
-  const [status, setStatus] = useState("");
-  const [fromDate, setFromDate] = useState("");
-  const [toDate, setToDate] = useState("");
-  const [search, setSearch] = useState("");
+  const pathname = usePathname();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const typeValue = searchParams.get("type") ?? "";
+  const statusValue = searchParams.get("status") ?? "";
+  const type = enquiryTypes.find((option) => option === typeValue) ?? "";
+  const status = enquiryStatuses.find((option) => option === statusValue) ?? "";
+  const fromDate = searchParams.get("from") ?? "";
+  const toDate = searchParams.get("to") ?? "";
+  const search = searchParams.get("q") ?? "";
+
+  function updateFilter(key: string, value: string) {
+    const params = new URLSearchParams(searchParams.toString());
+    if (value) {
+      params.set(key, value);
+    } else {
+      params.delete(key);
+    }
+
+    const query = params.toString();
+    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+  }
 
   const filtered = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -132,17 +161,17 @@ export default function EnquiriesTable({ enquiries }: { enquiries: Enquiry[] }) 
   return (
     <div>
       <div className="grid gap-3 rounded-lg border border-[#D5D1C7] bg-white p-4 sm:grid-cols-2 xl:grid-cols-5">
-        <input aria-label="Search by name or email" placeholder="Search name or email" value={search} onChange={(event) => setSearch(event.target.value)} className={inputClass} />
-        <select aria-label="Filter by type" value={type} onChange={(event) => setType(event.target.value)} className={selectClass}>
+        <input aria-label="Search by name or email" placeholder="Search name or email" value={search} onChange={(event) => updateFilter("q", event.target.value)} className={inputClass} />
+        <select aria-label="Filter by type" value={type} onChange={(event) => updateFilter("type", event.target.value)} className={selectClass}>
           <option value="">All types</option>
           {enquiryTypes.map((option) => <option key={option} value={option}>{option}</option>)}
         </select>
-        <select aria-label="Filter by status" value={status} onChange={(event) => setStatus(event.target.value)} className={selectClass}>
+        <select aria-label="Filter by status" value={status} onChange={(event) => updateFilter("status", event.target.value)} className={selectClass}>
           <option value="">All statuses</option>
           {enquiryStatuses.map((option) => <option key={option} value={option}>{option}</option>)}
         </select>
-        <input aria-label="From date" type="date" value={fromDate} onChange={(event) => setFromDate(event.target.value)} className={inputClass} />
-        <input aria-label="To date" type="date" value={toDate} onChange={(event) => setToDate(event.target.value)} className={inputClass} />
+        <input aria-label="From date" type="date" value={fromDate} onChange={(event) => updateFilter("from", event.target.value)} className={inputClass} />
+        <input aria-label="To date" type="date" value={toDate} onChange={(event) => updateFilter("to", event.target.value)} className={inputClass} />
       </div>
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">

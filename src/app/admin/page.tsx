@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { io } from "next/cache";
 import { requireAdminUser } from "@/lib/supabase/require-admin";
 import type { Enquiry } from "@/lib/enquiries";
+import { Suspense } from "react";
 
 function formatDate(value: string) {
   return new Intl.DateTimeFormat("en", { dateStyle: "medium" }).format(new Date(value));
@@ -17,7 +19,17 @@ function StatusBadge({ status }: { status: Enquiry["status"] }) {
   return <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium capitalize ${styles[status]}`}>{status}</span>;
 }
 
-export default async function AdminDashboardPage() {
+
+export default function AdminDashboardPage() {
+  return (
+    <Suspense fallback={<p className="text-sm text-[#707064]">Loading dashboard...</p>}>
+      <AdminDashboardContent />
+    </Suspense>
+  );
+}
+
+async function AdminDashboardContent() {
+  await io();
   const { supabase } = await requireAdminUser();
   const { data, error } = await supabase
     .from("enquiries")

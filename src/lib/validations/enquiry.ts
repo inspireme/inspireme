@@ -7,6 +7,7 @@ const contactFields = {
   email: z.string().trim().email().max(320),
   phone: z.string().trim().min(5).max(50),
   website: honeypotSchema,
+  source_page: z.string().trim().max(500).regex(/^\/(?!\/)[^\r\n]*$/).optional(),
 };
 
 export const consultationEnquirySchema = z.object({

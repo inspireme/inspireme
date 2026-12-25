@@ -39,7 +39,7 @@ export default async function AdminEnquiryDetailPage({
     ["Audience size", enquiry.audience_size],
     ["Topic", enquiry.topic],
     ["Source page", enquiry.source_page],
-    ["Received", formatDate(enquiry.created_at)],
+    ["Created at", formatDate(enquiry.created_at)],
   ];
 
   return (

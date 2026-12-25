@@ -8,22 +8,21 @@ export async function POST(request: Request) {
 
   if (!parsed.success) {
     return NextResponse.json(
-      { error: "Please check your details and try again." },
+      { ok: false, error: "Please check your details and try again." },
       { status: 400 },
     );
   }
 
   if (parsed.data.website) {
     return NextResponse.json(
-      { error: "Unable to submit this enquiry." },
+      { ok: false, error: "Unable to submit this enquiry." },
       { status: 400 },
     );
   }
 
   // TODO: Add a shared rate limiter before enabling public production traffic.
   const type = parsed.data.type;
-  const referrer = request.headers.get("referer");
-  const sourcePage = referrer ? new URL(referrer, request.url).pathname : "/contact";
+  const sourcePage = parsed.data.source_page ?? "/contact";
   const supabase = await createSupabaseServerClient();
   let enquiry;
 
@@ -76,10 +75,10 @@ export async function POST(request: Request) {
   if (error) {
     console.error("Could not save enquiry:", error.message);
     return NextResponse.json(
-      { error: "We couldn’t send your enquiry right now. Please try again." },
+      { ok: false, error: "We couldn’t send your enquiry right now. Please try again." },
       { status: 500 },
     );
   }
 
-  return NextResponse.json({ success: true }, { status: 201 });
+  return NextResponse.json({ ok: true }, { status: 201 });
 }

@@ -28,7 +28,7 @@ export default function AdminLoginPage() {
         return;
       }
 
-      router.replace("/admin");
+      router.push("/admin");
       router.refresh();
     } catch {
       setErrorMessage("Unable to sign in right now. Please try again.");
