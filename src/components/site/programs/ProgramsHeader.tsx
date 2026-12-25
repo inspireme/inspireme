@@ -6,7 +6,7 @@ export default function ProgramsHeader() {
           <p className="text-xs font-semibold uppercase tracking-[0.8px] text-foreground/60">
             Programs &amp; Coaching
           </p>
-          <h1 className="[font-family:var(--font-playfair),Georgia,serif] text-[32px] font-medium leading-[38px] md:text-[56px] md:leading-[64px]">
+          <h1 className="[font-family:var(--font-display),Georgia,serif] text-[32px] font-medium leading-[38px] md:text-[56px] md:leading-[64px]">
             Practical pathways to unleash your potential.
           </h1>
           <p className="max-w-prose text-lg leading-7 text-foreground/60">

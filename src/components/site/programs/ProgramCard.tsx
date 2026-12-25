@@ -24,14 +24,14 @@ export default function ProgramCard({
   query,
 }: ProgramCardProps) {
   return (
-    <article className="flex h-full flex-col rounded-md border border-border bg-background p-8">
+    <article className="group flex h-full flex-col rounded-md border border-border bg-background p-8 transition-all duration-300 hover:border-primary hover:shadow-md motion-safe:hover:-translate-y-1">
       <div className="flex flex-col gap-6">
         <header className="flex items-start justify-between gap-4 border-b border-border/50 pb-4">
           <div className="flex flex-col gap-1">
             <p className="text-xs font-semibold uppercase tracking-[0.8px] text-foreground/60">
               {number} · {duration}
             </p>
-            <h2 className="[font-family:var(--font-playfair),Georgia,serif] text-[28px] font-medium leading-9">
+            <h2 className="[font-family:var(--font-display),Georgia,serif] text-[28px] font-medium leading-9">
               {title}
             </h2>
           </div>
@@ -67,10 +67,10 @@ export default function ProgramCard({
       <footer className="mt-8 border-t border-border/50 pt-5">
         <Link
           href={`/contact?program=${query}#consultation`}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-[#939371]"
+          className="group/cta inline-flex w-full items-center justify-center gap-2 rounded-sm bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-[#939371]"
         >
           Book a 15-Minute Free Consultation
-          <ArrowRight className="size-4" aria-hidden="true" />
+          <ArrowRight className="size-4 transition-transform duration-200 motion-safe:group-hover/cta:translate-x-1" aria-hidden="true" />
         </Link>
       </footer>
     </article>

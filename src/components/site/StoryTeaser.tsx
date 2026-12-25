@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import FadeUp from "@/components/motion/FadeUp";
 
 export default function StoryTeaser() {
   return (
-    <section className="bg-foreground py-16 text-background md:py-24">
+    <FadeUp as="section" className="bg-foreground py-16 text-background md:py-24">
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-8 px-6 lg:grid-cols-12">
         <div className="flex flex-col gap-2 lg:col-span-4">
           <p className="text-xs font-semibold uppercase tracking-[0.8px] text-primary">
@@ -15,7 +16,7 @@ export default function StoryTeaser() {
         </div>
 
         <div className="flex flex-col gap-6 lg:col-span-8">
-          <blockquote className="[font-family:var(--font-playfair),Georgia,serif] text-3xl font-medium leading-[34px] text-background md:text-[40px] md:leading-[48px]">
+          <blockquote className="text-3xl font-normal italic leading-[1.15] text-background md:text-[44px] md:leading-[1.15]">
             “I didn’t start running to collect medals. I started to discover who I become when the easy excuses run out.”
           </blockquote>
           <p className="max-w-prose text-lg leading-7 text-background/70">
@@ -32,6 +33,6 @@ export default function StoryTeaser() {
           </div>
         </div>
       </div>
-    </section>
+    </FadeUp>
   );
 }

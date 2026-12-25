@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
 
 const navigation = [
   { label: "Home", href: "/" },
@@ -18,23 +18,35 @@ const navigation = [
 export default function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const isHome = pathname === "/";
+  const hasBackdrop = !isHome || isScrolled || menuOpen;
+
+  useEffect(() => {
+    const updateScrollState = () => setIsScrolled(window.scrollY > 40);
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrollState);
+  }, []);
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/80 bg-background/90 backdrop-blur-md">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <header className={`fixed inset-x-0 top-0 z-50 border-b transition-[height,background-color,border-color,backdrop-filter] duration-300 ${
+      hasBackdrop ? "border-border/70 bg-background/95 text-foreground backdrop-blur-md" : "border-transparent bg-transparent text-background"
+    }`}>
+      <div className={`mx-auto flex max-w-7xl items-center justify-between px-4 transition-[height] duration-300 sm:px-6 lg:px-8 ${isScrolled && isHome ? "h-16" : "h-20"}`}>
         <Link
           href="/"
-          className="flex max-w-56 items-center gap-3 [font-family:var(--font-playfair),Georgia,serif] text-base font-bold leading-tight text-foreground sm:max-w-none sm:text-lg"
+          className="flex max-w-56 items-center gap-3 [font-family:var(--font-display),Georgia,serif] text-base font-bold leading-tight sm:max-w-none sm:text-lg"
           onClick={() => setMenuOpen(false)}
         >
           <Image
             src="/inspire-me-mark.png"
             alt=""
-            width={48}
-            height={48}
+            width={isScrolled && isHome ? 40 : 48}
+            height={isScrolled && isHome ? 40 : 48}
             className="shrink-0 rounded-sm bg-white object-contain"
           />
           <span>Inspire Me Coaching Community</span>
@@ -48,7 +60,7 @@ export default function Header() {
               className={`border-b-2 py-2 text-sm font-medium transition-colors ${
                 isActive(item.href)
                   ? "border-primary text-primary"
-                  : "border-transparent text-foreground hover:border-primary/60 hover:text-primary"
+                  : "border-transparent text-inherit hover:border-primary/60 hover:text-primary"
               }`}
             >
               {item.label}
@@ -65,7 +77,7 @@ export default function Header() {
 
         <button
           type="button"
-          className="inline-flex size-10 items-center justify-center rounded-lg border border-border text-foreground lg:hidden"
+          className="inline-flex size-10 items-center justify-center rounded-lg border border-current text-inherit lg:hidden"
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((open) => !open)}

@@ -3,47 +3,103 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Award, Footprints, MicVocal } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import type { Achievement, AchievementCategory } from "@/lib/data/achievements";
+import CountUp from "@/components/motion/CountUp";
+import FadeUp from "@/components/motion/FadeUp";
+import ParallaxImage from "@/components/motion/ParallaxImage";
+import Reveal from "@/components/motion/Reveal";
 
-type Tab = "public-speaking" | "running" | "certificates";
-
-const speakingTopics = [
-  ["Signature Keynote", "Leadership & Community", "Unleash Your Potential", "Why potential remains locked behind unexamined habits—and how honest self-awareness opens the door to intentional growth.", "Audiences don’t need louder motivation; they need permission to start honestly from where they stand."],
-  ["Corporate Talk", "Founders & Teams", "The Power of Discipline", "Reframing discipline from rigid restriction into a daily structure that creates freedom, trust, and calm under pressure.", "Consistency beats intensity every single time when the stakes are long-term."],
-  ["Workshop", "Professionals", "Beyond Your Comfort Zone", "How to step into deliberate discomfort—whether on stage, in leadership, or in personal transition—without waiting for fear to disappear.", "Courage is built in small, repeated acts of showing up before you feel ready."],
-  ["Endurance Keynote", "Athletes & Leaders", "Psychology of Endurance", "What 100 kilometers of solo desert running teaches about managing self-talk, pacing energy, and staying steady when results are delayed.", "The mind negotiates long before the body reaches its true limit."],
-  ["Interactive Seminar", "Teams & Universities", "From Goals to Achievement", "Bridging the gap between inspiring intentions and daily execution through clear milestones, honest feedback loops, and personal accountability.", "Small, measurable commitments turn ambitious direction into reliable action."],
+const tabs: { value: AchievementCategory; label: string }[] = [
+  { value: "speaking", label: "Public Speaking" },
+  { value: "running", label: "Running" },
+  { value: "certificates", label: "Certificates" },
 ];
 
-export default function AchievementTabs() {
-  const [tab, setTab] = useState<Tab>("running");
+function AchievementCard({
+  achievement,
+  featured = false,
+}: {
+  achievement: Achievement;
+  featured?: boolean;
+}) {
+  const numericResult = achievement.distance_or_result?.match(/^(\d+(?:\.\d+)?)\s*(km|miles?|sessions?)?$/i);
+
+  return (
+    <article className="rounded-md border border-border bg-background p-8">
+      {achievement.image_url && (
+        <div className="mb-6 overflow-hidden rounded-md border border-border/60">
+          {featured ? (
+            <ParallaxImage src={achievement.image_url} alt="" sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+          ) : (
+            <Image src={achievement.image_url} alt="" width={1200} height={675} unoptimized loading="lazy" className="aspect-[16/9] w-full object-cover" />
+          )}
+        </div>
+      )}
+      <p className="text-xs font-semibold uppercase tracking-[0.8px] text-foreground/60">
+        {achievement.category}
+        {achievement.date_label && ` · ${achievement.date_label}`}
+      </p>
+      <h3 className="[font-family:var(--font-display),Georgia,serif] mt-3 text-[28px] font-medium leading-9">
+        {achievement.title}
+      </h3>
+      {achievement.subtitle && <p className="mt-2 text-sm text-foreground/60">{achievement.subtitle}</p>}
+      <dl className="mt-5 grid gap-4 border-y border-border/50 py-4 sm:grid-cols-2">
+        {achievement.distance_or_result && (
+          <div>
+            <dt className="text-xs uppercase tracking-wide text-foreground/60">Result</dt>
+            <dd className="mt-1 text-sm">
+              {numericResult
+                ? <CountUp value={Number(numericResult[1])} suffix={numericResult[2] ? ` ${numericResult[2]}` : ""} />
+                : achievement.distance_or_result}
+            </dd>
+          </div>
+        )}
+        {achievement.location && (
+          <div><dt className="text-xs uppercase tracking-wide text-foreground/60">Location</dt><dd className="mt-1 text-sm">{achievement.location}</dd></div>
+        )}
+      </dl>
+      {achievement.story && <p className="mt-5 whitespace-pre-wrap text-base leading-[26px] text-foreground/70">{achievement.story}</p>}
+      {achievement.lesson && (
+        <div className="mt-5 border-t border-border/40 pt-4">
+          <p className="text-xs font-semibold uppercase tracking-[0.8px] text-foreground/60">Lesson</p>
+          <p className="mt-2 whitespace-pre-wrap text-sm leading-[22px]">{achievement.lesson}</p>
+        </div>
+      )}
+    </article>
+  );
+}
+
+export default function AchievementTabs({ achievements }: { achievements: Achievement[] }) {
+  const [category, setCategory] = useState<AchievementCategory>("running");
+  const reducedMotion = useReducedMotion();
+  const matching = achievements.filter((item) => item.category === category);
+  const featured = matching.find((item) => item.is_featured && !item.is_upcoming);
+  const upcoming = matching.filter((item) => item.is_upcoming);
+  const regular = matching.filter((item) => !item.is_upcoming && item.id !== featured?.id);
 
   return (
     <section className="bg-background text-foreground">
       <div className="mx-auto max-w-7xl px-6 py-16 md:py-24">
         <div className="max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-[0.8px] text-foreground/60">Achievements &amp; Field Notes</p>
-          <h1 className="[font-family:var(--font-playfair),Georgia,serif] mt-4 text-[32px] font-medium leading-[38px] md:text-[56px] md:leading-[64px]">
+          <h1 className="[font-family:var(--font-display),Georgia,serif] mt-4 text-[32px] font-medium leading-[38px] md:text-[56px] md:leading-[64px]">
             Milestones are not trophies. They are lessons earned in public and on the road.
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-7 text-foreground/60">
-            A documentary record of talks delivered, endurance challenges completed, and credentials earned—alongside the honest reflections behind each one.
+            A record of talks, endurance challenges, and credentials, alongside reflections and lessons.
           </p>
         </div>
 
         <div className="mt-8 flex flex-wrap gap-2 border-b border-border/60 pb-4" role="tablist" aria-label="Achievement categories">
-          {([
-            ["public-speaking", "Public Speaking"],
-            ["running", "Running"],
-            ["certificates", "Certificates"],
-          ] as [Tab, string][]).map(([value, label]) => (
+          {tabs.map(({ value, label }) => (
             <button
               key={value}
               type="button"
               role="tab"
-              aria-selected={tab === value}
-              onClick={() => setTab(value)}
-              className={`rounded-sm px-5 py-2 text-sm font-semibold ${tab === value ? "bg-primary text-primary-foreground" : "text-foreground/60 hover:text-foreground"}`}
+              aria-selected={category === value}
+              onClick={() => setCategory(value)}
+              className={`rounded-sm px-5 py-2 text-sm font-semibold ${category === value ? "bg-primary text-primary-foreground" : "text-foreground/60 hover:text-foreground"}`}
             >
               {label}
             </button>
@@ -51,108 +107,57 @@ export default function AchievementTabs() {
         </div>
       </div>
 
-      {tab === "public-speaking" && (
-        <div className="bg-[#EAE5DA]/40 py-16 md:py-24" role="tabpanel">
-          <div className="mx-auto flex max-w-7xl flex-col gap-12 px-6">
-            <div className="grid grid-cols-1 items-center gap-8 border-b border-border/50 pb-12 lg:grid-cols-12">
-              <div className="overflow-hidden rounded-md border border-border/60 lg:col-span-7">
-                <Image src="/images/achievement-speaking.jpg" alt="Microphone in a softly lit auditorium" width={1200} height={675} className="aspect-[16/9] w-full object-cover" />
-              </div>
-              <div className="lg:col-span-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.8px] text-foreground/60">Keynotes &amp; Talks</p>
-                <h2 className="[font-family:var(--font-playfair),Georgia,serif] mt-3 text-3xl font-medium leading-[34px] md:text-[40px] md:leading-[48px]">Speaking to spark practical courage.</h2>
-              </div>
-            </div>
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {speakingTopics.map(([audience, format, title, description, lesson]) => (
-                <article key={title} className={`rounded-md border border-border bg-background p-8 ${title === "From Goals to Achievement" ? "md:col-span-2" : ""}`}>
-                  <div className="flex items-center justify-between gap-4 text-xs">
-                    <span className="font-semibold uppercase tracking-[0.8px] text-foreground/60">{audience}</span>
-                    <span className="text-foreground/60">{format}</span>
+      <div className="bg-[#EAE5DA]/40 py-12 md:py-16" role="tabpanel">
+        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-6">
+          {featured && (
+            <FadeUp direction="left">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.8px] text-foreground/60">Featured milestone</p>
+              <AchievementCard achievement={featured} featured />
+            </FadeUp>
+          )}
+          {upcoming.length > 0 && (
+            <section>
+              <h2 className="[font-family:var(--font-display),Georgia,serif] mb-4 text-2xl font-medium">Upcoming</h2>
+              <Reveal className="grid gap-6 md:grid-cols-2" direction="right">
+                {upcoming.map((item) => (
+                  <div key={item.id}>
+                    <motion.p
+                      className="mb-3 inline-flex rounded-sm border border-primary/40 px-3 py-1 text-xs font-semibold uppercase text-primary"
+                      animate={reducedMotion ? undefined : { opacity: [0.7, 1, 0.7] }}
+                      transition={reducedMotion ? undefined : { duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                    >
+                      Upcoming
+                    </motion.p>
+                    <AchievementCard achievement={item} />
                   </div>
-                  <h3 className="[font-family:var(--font-playfair),Georgia,serif] mt-4 text-[28px] font-medium leading-9">{title}</h3>
-                  <p className="mt-4 text-base leading-[26px] text-foreground/60">{description}</p>
-                  <div className="mt-5 border-t border-border/40 pt-4">
-                    <p className="text-xs font-semibold uppercase tracking-[0.8px] text-foreground/60">Lesson Learned</p>
-                    <p className="mt-2 text-sm leading-[22px]">{lesson}</p>
-                  </div>
-                </article>
+                ))}
+              </Reveal>
+            </section>
+          )}
+          {regular.length > 0 && (
+            <section className="grid gap-6 md:grid-cols-2">
+              {regular.map((item, index) => (
+                <FadeUp key={item.id} direction={index % 2 === 0 ? "left" : "right"}>
+                  <AchievementCard achievement={item} />
+                </FadeUp>
               ))}
-            </div>
-          </div>
+            </section>
+          )}
+          {matching.length === 0 && (
+            <p className="rounded-md border border-border bg-background p-8 text-sm text-foreground/60">
+              No {tabs.find((item) => item.value === category)?.label.toLowerCase()} achievements are available yet.
+            </p>
+          )}
         </div>
-      )}
+      </div>
 
-      {tab === "running" && (
-        <div className="bg-[#EAE5DA]/40 py-16 md:py-24" role="tabpanel">
-          <div className="mx-auto flex max-w-7xl flex-col gap-12 px-6">
-            <article className="rounded-md border border-border bg-background p-8">
-              <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-                <div className="overflow-hidden rounded-md border border-border/60 lg:col-span-6">
-                  <Image src="/images/hero-running.jpg" alt="Runners training outdoors at dawn" width={1200} height={900} className="aspect-[4/3] w-full object-cover" />
-                </div>
-                <div className="flex flex-col gap-6 lg:col-span-6">
-                  <span className="w-fit rounded-sm bg-primary/25 px-3 py-1 text-xs font-semibold uppercase tracking-[0.8px]">Featured Milestone · Details TBD</span>
-                  <h2 className="[font-family:var(--font-playfair),Georgia,serif] text-3xl font-medium leading-[34px] md:text-[40px] md:leading-[48px]">100 km Self-Supported Run in Dubai</h2>
-                  <div className="grid grid-cols-2 gap-4 border-y border-border/60 py-5 sm:grid-cols-4">
-                    {[["100 km", "Distance"], ["TBD", "Time"], ["Dubai", "Location"], ["TBD", "Date"]].map(([value, label]) => (
-                      <div key={label}><p className="tabular-nums text-lg font-semibold">{value}</p><p className="text-xs font-semibold uppercase tracking-[0.8px] text-foreground/60">{label}</p></div>
-                    ))}
-                  </div>
-                  {/* TODO: confirm distance, date, time, and first-person reflection */}
-                  <p className="text-base leading-[26px] text-foreground/60">A first-person endurance reflection will be added once the documented result and date are confirmed.</p>
-                </div>
-              </div>
-            </article>
-
-            <div className="flex flex-col gap-6">
-              <h3 className="[font-family:var(--font-playfair),Georgia,serif] text-[28px] font-medium">Endurance Timeline</h3>
-              <article className="grid grid-cols-1 items-center gap-8 rounded-md border border-background/20 bg-foreground p-8 text-background lg:grid-cols-12">
-                <div className="overflow-hidden rounded-md border border-background/20 lg:col-span-5">
-                  <Image src="/images/achievement-upcoming.jpg" alt="Mountain road through a rocky desert landscape" width={800} height={450} className="aspect-[16/9] w-full object-cover" />
-                </div>
-                <div className="lg:col-span-7">
-                  <span className="rounded-sm border border-primary/40 px-3 py-1 text-xs font-semibold uppercase text-primary">Upcoming · Planned Challenge</span>
-                  <h4 className="[font-family:var(--font-playfair),Georgia,serif] mt-4 text-[28px] font-medium">Jebel Jais 100-Mile Ultra</h4>
-                  <p className="mt-3 text-sm text-background/70">100 Miles (160 km) · Ras Al Khaimah, UAE · Date TBD</p>
-                  {/* TODO: confirm event details and remove placeholder status only after confirmation */}
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {tab === "certificates" && (
-        <div className="bg-[#EAE5DA]/40 py-16 md:py-24" role="tabpanel">
-          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-6 md:grid-cols-3">
-            {[
-              [Award, "Coaching Credential", "Certified Human Potential & Mindset Coach", "Formal training in behavioral change, reflective inquiry, and practical goal architecture for 1:1 client partnerships.", "Coaching"],
-              [Footprints, "Endurance Credential", "Endurance Running & Conditioning Coach", "Structured methodology for aerobic progression, injury-resilient mileage, and hot-weather ultra preparation.", "Endurance"],
-              [MicVocal, "Speaking Credential", "Public Speaking & Executive Presence", "Mastery in narrative framing, vocal clarity, and coaching speakers to deliver with calm conviction.", "Speaking"],
-            ].map(([Icon, category, title, description, type]) => (
-              <article key={String(title)} className="flex min-h-72 flex-col justify-between rounded-md border border-border bg-background p-8">
-                <div>
-                  <div className="flex size-10 items-center justify-center rounded-sm bg-primary/25"><Icon className="size-5" /></div>
-                  <p className="mt-4 text-xs font-semibold uppercase tracking-[0.8px] text-foreground/60">{String(category)}</p>
-                  <h3 className="[font-family:var(--font-playfair),Georgia,serif] mt-3 text-[28px] font-medium leading-9">{String(title)}</h3>
-                  <p className="mt-4 text-sm leading-[22px] text-foreground/60">{String(description)}</p>
-                </div>
-                {/* TODO: confirm issuer, date, and credential status */}
-                <p className="mt-6 border-t border-border/40 pt-4 text-xs uppercase tracking-[0.8px] text-foreground/60">Details TBD · {String(type)}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      )}
-
-      <section className="border-t border-border/40 bg-background py-16 text-center md:py-24">
+      <FadeUp as="section" className="border-t border-border/40 bg-background py-16 text-center md:py-24">
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 px-6">
-          <h2 className="[font-family:var(--font-playfair),Georgia,serif] text-3xl font-medium md:text-[40px]">Invite me to speak or train alongside you.</h2>
+          <h2 className="[font-family:var(--font-display),Georgia,serif] text-3xl font-medium md:text-[40px]">Invite me to speak or train alongside you.</h2>
           <p className="text-lg leading-7 text-foreground/60">Book a 15-minute free consultation to discuss keynotes, workshops, or personal endurance coaching.</p>
           <Link href="/contact#consultation" className="rounded-sm bg-primary px-8 py-4 text-sm font-semibold text-primary-foreground">Book a 15-Minute Free Consultation</Link>
         </div>
-      </section>
+      </FadeUp>
     </section>
   );
 }

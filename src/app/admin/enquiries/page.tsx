@@ -1,9 +1,11 @@
 import EnquiriesTable from "@/components/admin/EnquiriesTable";
+import { connection } from "next/server";
 import type { Enquiry } from "@/lib/enquiries";
 import { requireAdminUser } from "@/lib/supabase/require-admin";
 import { Suspense } from "react";
 
 export default async function AdminEnquiriesPage() {
+  await connection();
   const { supabase } = await requireAdminUser();
   const { data, error } = await supabase
     .from("enquiries")

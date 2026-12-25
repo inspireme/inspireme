@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Brain, MicVocal, Footprints } from "lucide-react";
+import FadeUp from "@/components/motion/FadeUp";
+import Reveal from "@/components/motion/Reveal";
 
 const pillars = [
   {
@@ -30,14 +32,14 @@ const pillars = [
 
 export default function ThreePillars() {
   return (
-    <section className="border-y border-border/40 bg-[#EAE5DA]/50 py-16 text-foreground md:py-24">
+    <FadeUp as="section" className="border-y border-border/40 bg-[#EAE5DA]/50 py-16 text-foreground md:py-24">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="flex max-w-xl flex-col gap-2">
             <p className="text-xs font-semibold uppercase tracking-[0.8px] text-foreground/60">
               Three Pillars
             </p>
-            <h2 className="[font-family:var(--font-playfair),Georgia,serif] text-3xl font-medium leading-[34px] md:text-[40px] md:leading-[48px]">
+            <h2 className="[font-family:var(--font-display),Georgia,serif] text-3xl font-medium leading-[34px] md:text-[40px] md:leading-[48px]">
               Where mindset meets lived endurance.
             </h2>
           </div>
@@ -46,18 +48,18 @@ export default function ThreePillars() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-3">
+        <Reveal className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-3" staggerChildren={0.08}>
           {pillars.map(({ title, description, icon: Icon, href, linkText }) => (
             <article
               key={title}
-              className="flex h-full flex-col justify-between rounded-md border border-border/60 bg-background p-8 transition-colors duration-250 hover:border-primary"
+              className="group flex h-full flex-col justify-between rounded-md border border-border/60 bg-background p-8 transition-all duration-300 hover:border-primary hover:shadow-md motion-safe:hover:-translate-y-1"
             >
               <div>
                 <div className="mb-4 flex flex-col gap-4">
                   <div className="flex size-10 items-center justify-center rounded-sm bg-primary/25">
-                    <Icon className="size-5" aria-hidden="true" />
+                    <Icon className="size-5 transition-transform duration-250 motion-safe:group-hover:scale-105" aria-hidden="true" />
                   </div>
-                  <h3 className="[font-family:var(--font-playfair),Georgia,serif] text-[28px] font-medium leading-9">
+                  <h3 className="[font-family:var(--font-display),Georgia,serif] text-[28px] font-medium leading-9">
                     {title}
                   </h3>
                 </div>
@@ -74,8 +76,8 @@ export default function ThreePillars() {
               </footer>
             </article>
           ))}
-        </div>
+        </Reveal>
       </div>
-    </section>
+    </FadeUp>
   );
 }

@@ -14,15 +14,21 @@ export async function proxy(request: NextRequest) {
     return continueRequest(request);
   }
 
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
   const anonKey =
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() ||
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim();
 
   if (!url || !anonKey) {
-    throw new Error(
-      "Missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (or NEXT_PUBLIC_SUPABASE_ANON_KEY).",
-    );
+    return continueRequest(request);
+  }
+  try {
+    const parsedUrl = new URL(url);
+    if (parsedUrl.protocol !== "https:" && parsedUrl.protocol !== "http:") {
+      return continueRequest(request);
+    }
+  } catch {
+    return continueRequest(request);
   }
 
   let response = continueRequest(request);
@@ -42,16 +48,20 @@ export async function proxy(request: NextRequest) {
       },
     },
   });
-  const {
-    data: { user },
-    error,
-  } = await supabase.auth.getUser();
+  try {
+    const {
+      data: { user },
+      error,
+    } = await supabase.auth.getUser();
 
-  if (error || !user) {
+    if (error || !user) {
+      return NextResponse.redirect(new URL("/admin/login", request.url));
+    }
+
+    return response;
+  } catch {
     return NextResponse.redirect(new URL("/admin/login", request.url));
   }
-
-  return response;
 }
 
 export const config = {

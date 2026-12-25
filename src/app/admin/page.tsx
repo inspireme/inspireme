@@ -1,11 +1,13 @@
 import Link from "next/link";
-import { io } from "next/cache";
+import { connection } from "next/server";
 import { requireAdminUser } from "@/lib/supabase/require-admin";
 import type { Enquiry } from "@/lib/enquiries";
-import { Suspense } from "react";
 
 function formatDate(value: string) {
-  return new Intl.DateTimeFormat("en", { dateStyle: "medium" }).format(new Date(value));
+  return new Intl.DateTimeFormat("en-US", {
+    dateStyle: "medium",
+    timeZone: "UTC",
+  }).format(new Date(value));
 }
 
 function StatusBadge({ status }: { status: Enquiry["status"] }) {
@@ -20,16 +22,8 @@ function StatusBadge({ status }: { status: Enquiry["status"] }) {
 }
 
 
-export default function AdminDashboardPage() {
-  return (
-    <Suspense fallback={<p className="text-sm text-[#707064]">Loading dashboard...</p>}>
-      <AdminDashboardContent />
-    </Suspense>
-  );
-}
-
-async function AdminDashboardContent() {
-  await io();
+export default async function AdminDashboardPage() {
+  await connection();
   const { supabase } = await requireAdminUser();
   const { data, error } = await supabase
     .from("enquiries")

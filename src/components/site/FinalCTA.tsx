@@ -1,13 +1,14 @@
 import Link from "next/link";
+import FadeUp from "@/components/motion/FadeUp";
 
 export default function FinalCTA() {
   return (
-    <section className="bg-foreground py-16 text-background md:py-24">
+    <FadeUp as="section" className="bg-foreground py-16 text-background md:py-24">
       <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 px-6 text-center">
         <p className="text-xs font-semibold uppercase tracking-[0.8px] text-primary">
           Unleash Your Potential
         </p>
-        <h2 className="[font-family:var(--font-playfair),Georgia,serif] text-[32px] font-medium leading-[38px] md:text-[56px] md:leading-[64px]">
+        <h2 className="[font-family:var(--font-display),Georgia,serif] text-[32px] font-medium leading-[38px] md:text-[56px] md:leading-[64px]">
           Start a conversation.
         </h2>
         <p className="max-w-xl text-lg leading-7 text-background/70">
@@ -28,6 +29,6 @@ export default function FinalCTA() {
           </Link>
         </div>
       </div>
-    </section>
+    </FadeUp>
   );
 }

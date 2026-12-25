@@ -1,14 +1,15 @@
 import Image from "next/image";
+import FadeUp from "@/components/motion/FadeUp";
 
 export default function StoryHero() {
   return (
-    <section className="border-b border-border/40 bg-background py-16 md:py-24">
+    <FadeUp as="section" className="border-b border-border/40 bg-background py-16 md:py-24">
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-6 lg:grid-cols-12 lg:gap-16">
         <div className="flex flex-col gap-6 lg:col-span-7">
           <p className="text-xs font-semibold uppercase tracking-[0.8px] text-foreground/60">
             My Story &amp; Mission
           </p>
-          <h1 className="[font-family:var(--font-playfair),Georgia,serif] text-[32px] font-medium leading-[38px] md:text-[56px] md:leading-[64px]">
+          <h1 className="[font-family:var(--font-display),Georgia,serif] text-[32px] font-medium leading-[38px] md:text-[56px] md:leading-[64px]">
             I didn’t find my potential in comfort. I built it one honest mile at a time.
           </h1>
           <p className="max-w-prose text-lg leading-7 text-foreground/60">
@@ -29,6 +30,6 @@ export default function StoryHero() {
           </div>
         </div>
       </div>
-    </section>
+    </FadeUp>
   );
 }

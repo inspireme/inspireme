@@ -1,19 +1,22 @@
 import Link from "next/link";
+import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import EnquiryEditor from "@/components/admin/EnquiryEditor";
 import type { Enquiry } from "@/lib/enquiries";
 import { requireAdminUser } from "@/lib/supabase/require-admin";
 
 function formatDate(value: string) {
-  return new Intl.DateTimeFormat("en", {
+  return new Intl.DateTimeFormat("en-US", {
     dateStyle: "long",
     timeStyle: "short",
+    timeZone: "UTC",
   }).format(new Date(value));
 }
 
 export default async function AdminEnquiryDetailPage({
   params,
 }: PageProps<"/admin/enquiries/[id]">) {
+  await connection();
   const { supabase } = await requireAdminUser();
   const { id } = await params;
   const { data, error } = await supabase

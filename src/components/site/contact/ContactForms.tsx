@@ -4,6 +4,9 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Check, LoaderCircle } from "lucide-react";
+import Link from "next/link";
+import FadeUp from "@/components/motion/FadeUp";
 
 const consultationSchema = z.object({
   name: z.string().min(2, "Please enter your name."),
@@ -43,7 +46,7 @@ type ConsultationValues = z.infer<typeof consultationSchema>;
 type SpeakingValues = z.infer<typeof speakingSchema>;
 
 const fieldClass =
-  "mt-2 w-full rounded-sm border border-border bg-background px-4 py-3 text-sm outline-none focus:border-foreground";
+  "mt-2 w-full rounded-sm border border-border bg-background px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/25 focus:shadow-[0_0_0_4px_rgba(163,163,128,0.12)]";
 const errorClass = "mt-1 text-xs text-red-700";
 
 export default function ContactForms({ program }: { program?: string }) {
@@ -175,7 +178,7 @@ export default function ContactForms({ program }: { program?: string }) {
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border/50 pb-5">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.8px] text-foreground/60">Send a Message</p>
-            <h2 className="[font-family:var(--font-playfair),Georgia,serif] mt-2 text-[28px] font-medium leading-9">Enquiry Form</h2>
+            <h2 className="[font-family:var(--font-display),Georgia,serif] mt-2 text-[28px] font-medium leading-9">Enquiry Form</h2>
           </div>
           <div className="flex gap-1" role="tablist" aria-label="Enquiry type">
             <button type="button" onClick={() => setActive("consultation")} className={`rounded-sm px-4 py-2 text-sm font-semibold ${active === "consultation" ? "bg-primary text-primary-foreground" : "border border-border text-foreground/60"}`}>Consultation</button>
@@ -184,15 +187,19 @@ export default function ContactForms({ program }: { program?: string }) {
         </div>
 
         {submitted === "consultation" && active === "consultation" && (
-          <p className="mt-6 rounded-sm border border-border bg-[#EAE5DA]/60 p-4 text-sm">We&apos;ll be in touch within 24 hours.</p>
+          <FadeUp as="p" className="mt-6 flex items-center gap-2 rounded-sm border border-border bg-[#EAE5DA]/60 p-4 text-sm">
+            <Check className="size-4 text-primary" aria-hidden="true" /> We&apos;ll be in touch within 24 hours.
+          </FadeUp>
         )}
         {submitted === "speaking" && active === "speaking" && (
-          <p className="mt-6 rounded-sm border border-border bg-[#EAE5DA]/60 p-4 text-sm">We&apos;ll be in touch within 24 hours.</p>
+          <FadeUp as="p" className="mt-6 flex items-center gap-2 rounded-sm border border-border bg-[#EAE5DA]/60 p-4 text-sm">
+            <Check className="size-4 text-primary" aria-hidden="true" /> We&apos;ll be in touch within 24 hours.
+          </FadeUp>
         )}
         {submissionError && (
-          <p role="alert" className="mt-6 rounded-sm border border-red-300 bg-red-50 p-4 text-sm text-red-800">
+          <FadeUp as="p" role="alert" className="mt-6 rounded-sm border border-red-300 bg-red-50 p-4 text-sm text-red-800">
             {submissionError}
-          </p>
+          </FadeUp>
         )}
 
         {active === "consultation" ? (
@@ -212,9 +219,11 @@ export default function ContactForms({ program }: { program?: string }) {
               </select>
             </label>
             <label className="text-sm font-semibold">Short note<textarea rows={4} className={fieldClass} {...consultation.register("note")} placeholder="What would you like to explore?" /><p className={errorClass}>{consultation.formState.errors.note?.message}</p></label>
-            <label className="flex items-start gap-3 text-sm text-foreground/70"><input type="checkbox" className="mt-1" {...consultation.register("consent")} /><span>I consent to Inspire Me Coaching Community storing my contact details to reply to this enquiry.</span></label>
+            <label className="flex items-start gap-3 text-sm text-foreground/70"><input type="checkbox" className="mt-1" {...consultation.register("consent")} /><span>I consent to Inspire Me Coaching Community storing my contact details to reply to this enquiry. See our <Link href="/privacy" className="underline underline-offset-2 hover:text-primary">Privacy Policy</Link>.</span></label>
             <p className={errorClass}>{consultation.formState.errors.consent?.message}</p>
-            <button type="submit" disabled={consultation.formState.isSubmitting} className="rounded-sm bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground disabled:cursor-not-allowed disabled:opacity-60">{consultation.formState.isSubmitting ? "Sending..." : "Request My Free Consultation"}</button>
+            <button type="submit" disabled={consultation.formState.isSubmitting} className="inline-flex items-center justify-center gap-2 rounded-sm bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-[#939371] disabled:cursor-not-allowed disabled:opacity-60">
+              {consultation.formState.isSubmitting ? <><LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> Sending...</> : submitted === "consultation" ? <><Check className="size-4" aria-hidden="true" /> Sent</> : "Request My Free Consultation"}
+            </button>
             <p className="text-xs text-foreground/60">Privacy note: Your details are used only to respond to this enquiry and are never shared with third parties.</p>
           </form>
         ) : (
@@ -232,9 +241,11 @@ export default function ContactForms({ program }: { program?: string }) {
             </div>
             <label className="text-sm font-semibold">Topic<select className={fieldClass} {...speaking.register("topic")}><option>Unleash Your Potential</option><option>The Power of Discipline</option><option>Beyond Your Comfort Zone</option><option>Psychology of Endurance</option><option>From Goals to Achievement</option></select></label>
             <label className="text-sm font-semibold">Message<textarea rows={4} className={fieldClass} {...speaking.register("message")} placeholder="Share event details, location, and goals..." /><p className={errorClass}>{speaking.formState.errors.message?.message}</p></label>
-            <label className="flex items-start gap-3 text-sm text-foreground/70"><input type="checkbox" className="mt-1" {...speaking.register("consent")} /><span>I consent to Inspire Me Coaching Community storing my speaking enquiry details to respond to this request.</span></label>
+            <label className="flex items-start gap-3 text-sm text-foreground/70"><input type="checkbox" className="mt-1" {...speaking.register("consent")} /><span>I consent to Inspire Me Coaching Community storing my speaking enquiry details to respond to this request. See our <Link href="/privacy" className="underline underline-offset-2 hover:text-primary">Privacy Policy</Link>.</span></label>
             <p className={errorClass}>{speaking.formState.errors.consent?.message}</p>
-            <button type="submit" disabled={speaking.formState.isSubmitting} className="rounded-sm bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground disabled:cursor-not-allowed disabled:opacity-60">{speaking.formState.isSubmitting ? "Sending..." : "Submit Speaking Enquiry"}</button>
+            <button type="submit" disabled={speaking.formState.isSubmitting} className="inline-flex items-center justify-center gap-2 rounded-sm bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-[#939371] disabled:cursor-not-allowed disabled:opacity-60">
+              {speaking.formState.isSubmitting ? <><LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> Sending...</> : submitted === "speaking" ? <><Check className="size-4" aria-hidden="true" /> Sent</> : "Submit Speaking Enquiry"}
+            </button>
             <p className="text-xs text-foreground/60">Privacy note: Speaking enquiries are kept strictly confidential and used only to respond to your request.</p>
           </form>
         )}

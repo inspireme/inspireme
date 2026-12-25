@@ -1,11 +1,13 @@
 import { Camera, Briefcase, CirclePlay, Mail, MessageCircle, MapPin } from "lucide-react";
+import Image from "next/image";
+import type { MediaItem } from "@/lib/data/media";
 
-export default function ContactDetails() {
+export default function ContactDetails({ mediaItems }: { mediaItems: MediaItem[] }) {
   return (
     <aside className="flex flex-col gap-6 lg:col-span-5">
       <div className="rounded-md border border-border bg-background p-8">
         <p className="text-xs font-semibold uppercase tracking-[0.8px] text-foreground/60">Direct Channels</p>
-        <h2 className="[font-family:var(--font-playfair),Georgia,serif] mt-2 text-[28px] font-medium leading-9">Reach Out Directly</h2>
+        <h2 className="[font-family:var(--font-display),Georgia,serif] mt-2 text-[28px] font-medium leading-9">Reach Out Directly</h2>
         <div className="mt-6 flex flex-col gap-4">
           {/* TODO: replace placeholder email */}
           <a href="mailto:hello@inspiremecoaching.com" className="flex items-center gap-3 text-base hover:text-primary">
@@ -29,19 +31,23 @@ export default function ContactDetails() {
 
       <div className="rounded-md border border-border bg-background p-8">
         <p className="text-xs font-semibold uppercase tracking-[0.8px] text-foreground/60">Interviews &amp; Podcasts</p>
-        <h2 className="[font-family:var(--font-playfair),Georgia,serif] mt-2 text-[28px] font-medium leading-9">Featured Media</h2>
+        <h2 className="[font-family:var(--font-display),Georgia,serif] mt-2 text-[28px] font-medium leading-9">Featured Media</h2>
         <div className="mt-6 flex flex-col gap-3">
-          {/* TODO: replace placeholder media links */}
-          {[
-            ["Podcast · 42 min", "Endurance & The Quiet Mind"],
-            ["Keynote Video · 18 min", "Unleash Your Potential — Dubai Forum"],
-            ["Feature Interview", "Inside the 100 km Self-Supported Dubai Run"],
-          ].map(([meta, title]) => (
-            <a key={title} href="#" className="rounded-sm border border-border/60 p-4 hover:border-foreground">
-              <span className="block text-xs font-semibold uppercase tracking-[0.8px] text-foreground/60">{meta}</span>
-              <span className="mt-1 block text-sm font-semibold">{title}</span>
-            </a>
-          ))}
+          {mediaItems.map((item) => {
+            const content = (
+              <>
+                {item.thumbnail_url && <Image src={item.thumbnail_url} alt="" width={640} height={360} unoptimized loading="lazy" className="mb-3 aspect-video w-full rounded-sm object-cover" />}
+                <span className="block text-xs font-semibold uppercase tracking-[0.8px] text-foreground/60">{item.type}</span>
+                <span className="mt-1 block text-sm font-semibold">{item.title}</span>
+              </>
+            );
+            return item.url ? (
+              <a key={item.id} href={item.url} target="_blank" rel="noopener noreferrer" className="rounded-sm border border-border/60 p-4 hover:border-foreground">{content}</a>
+            ) : (
+              <div key={item.id} className="rounded-sm border border-border/60 p-4">{content}</div>
+            );
+          })}
+          {mediaItems.length === 0 && <p className="text-sm text-foreground/60">Media features will be added here soon.</p>}
         </div>
       </div>
     </aside>

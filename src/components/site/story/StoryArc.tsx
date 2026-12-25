@@ -1,3 +1,5 @@
+import FadeUp from "@/components/motion/FadeUp";
+
 const chapters = [
   {
     chapter: "Chapter I",
@@ -46,18 +48,18 @@ export default function StoryArc() {
         {chapters.map((item, index) => (
           <div key={item.chapter}>
             {index === 2 && (
-              <aside className="mb-12 rounded-md border border-border/60 bg-[#EAE5DA]/60 p-8">
-                <blockquote className="[font-family:var(--font-playfair),Georgia,serif] text-[28px] italic leading-9 text-foreground">
+              <FadeUp as="aside" className="mb-12 rounded-md border border-border/60 bg-[#EAE5DA]/60 p-8">
+                <blockquote className="text-3xl font-normal italic leading-tight text-foreground md:text-4xl">
                   “Discipline is not punishment. It is the quiet promise you keep to yourself when motivation disappears.”
                 </blockquote>
-              </aside>
+              </FadeUp>
             )}
-            <article className="grid grid-cols-1 gap-6 border-b border-border/50 pb-12 md:grid-cols-12">
+            <FadeUp as="article" direction={index % 2 === 0 ? "left" : "right"} className="grid grid-cols-1 gap-6 border-b border-border/50 pb-12 md:grid-cols-12">
               <header className="flex flex-col gap-1 md:col-span-4">
                 <p className="text-xs font-semibold uppercase tracking-[0.8px] text-foreground/60">
                   {item.chapter}
                 </p>
-                <h2 className="[font-family:var(--font-playfair),Georgia,serif] text-[28px] font-medium leading-9">
+                <h2 className="[font-family:var(--font-display),Georgia,serif] text-[28px] font-medium leading-9">
                   {item.title}
                 </h2>
               </header>
@@ -67,7 +69,7 @@ export default function StoryArc() {
                   <p className="text-base leading-[26px] text-foreground/60">{item.secondary}</p>
                 )}
               </div>
-            </article>
+            </FadeUp>
           </div>
         ))}
       </div>

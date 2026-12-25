@@ -1,35 +1,56 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import FadeUp from "@/components/motion/FadeUp";
 
 export default function Hero() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const reducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const parallaxY = useTransform(scrollYProgress, [0, 1], [0, 20]);
+
   return (
-    <section className="relative flex min-h-[70vh] w-full items-center overflow-hidden md:min-h-[90vh]">
-      <Image
-        src="/images/hero-running.jpg"
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover object-center"
-      />
+    <section ref={sectionRef} className="relative flex min-h-[70vh] w-full items-center overflow-hidden md:min-h-[90vh]">
+      <motion.div
+        className="absolute inset-[-2%]"
+        style={{ y: reducedMotion ? 0 : parallaxY }}
+        animate={reducedMotion ? undefined : { scale: 1.05 }}
+        transition={reducedMotion ? undefined : { duration: 10, ease: "linear" }}
+      >
+        <Image
+          src="/images/hero-running.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+      </motion.div>
       <div className="absolute inset-0 bg-[#1E1E1E]/70" />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-20 text-center sm:px-6 md:text-left lg:px-8">
         <div className="max-w-3xl md:mx-0">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-secondary sm:text-sm">
+          <FadeUp as="p" className="text-xs font-semibold uppercase tracking-[0.2em] text-secondary sm:text-sm">
             HUMAN POTENTIAL COACH · PUBLIC SPEAKER · ENDURANCE RUNNER
-          </p>
+          </FadeUp>
 
-          <h1 className="[font-family:var(--font-playfair),Georgia,serif] mt-5 text-4xl font-bold leading-tight text-background sm:text-5xl md:text-6xl lg:text-7xl">
-            Your potential is greater than your current limitations.
+          <h1 className="mt-5 text-4xl font-normal leading-tight text-background sm:text-5xl md:text-6xl lg:text-7xl">
+            <FadeUp as="span" className="block" delay={0.04}>Your potential is greater</FadeUp>
+            <FadeUp as="span" className="block" delay={0.1}>than your current limitations.</FadeUp>
           </h1>
 
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-secondary sm:text-lg md:mx-0">
+          <FadeUp as="p" delay={0.12} className="mx-auto mt-6 max-w-2xl text-base leading-7 text-secondary sm:text-lg md:mx-0">
             A practical approach to personal growth through coaching, speaking and endurance.
-          </p>
+          </FadeUp>
 
-          <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center md:justify-start">
+          <FadeUp as="div" delay={0.2} className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center md:justify-start">
             <Link
               href="/contact#consultation"
               className="rounded-lg bg-primary px-5 py-3 text-center text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-85"
@@ -42,7 +63,7 @@ export default function Hero() {
             >
               Explore My Journey
             </Link>
-          </div>
+          </FadeUp>
         </div>
       </div>
 

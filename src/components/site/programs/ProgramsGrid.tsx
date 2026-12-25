@@ -1,5 +1,7 @@
 import { Brain, MicVocal, Footprints, Sprout } from "lucide-react";
 import ProgramCard from "./ProgramCard";
+import Reveal from "@/components/motion/Reveal";
+import FadeUp from "@/components/motion/FadeUp";
 
 const programs = [
   {
@@ -77,20 +79,20 @@ export default function ProgramsGrid() {
     <>
       <section className="bg-[#EAE5DA]/40 py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2">
+          <Reveal className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2" staggerChildren={0.08}>
             {programs.map((program) => (
               <ProgramCard key={program.title} {...program} />
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      <section className="bg-foreground py-16 text-background md:py-24">
+      <FadeUp as="section" className="bg-foreground py-16 text-background md:py-24">
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 px-6 text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.8px] text-primary">
             Not Sure Where To Start?
           </p>
-          <h2 className="[font-family:var(--font-playfair),Georgia,serif] text-3xl font-medium leading-[34px] md:text-[40px] md:leading-[48px]">
+          <h2 className="[font-family:var(--font-display),Georgia,serif] text-3xl font-medium leading-[34px] md:text-[40px] md:leading-[48px]">
             Let’s find the right fit in 15 minutes.
           </h2>
           <p className="max-w-xl text-lg leading-7 text-background/70">
@@ -103,7 +105,7 @@ export default function ProgramsGrid() {
             Book a 15-Minute Free Consultation
           </a>
         </div>
-      </section>
+      </FadeUp>
     </>
   );
 }

@@ -25,13 +25,14 @@ export default function Footer() {
         <div>
           <Link
             href="/"
-            className="flex items-center gap-3 [font-family:var(--font-playfair),Georgia,serif] text-xl font-bold"
+            className="flex items-center gap-3 [font-family:var(--font-display),Georgia,serif] text-xl font-bold"
           >
             <Image
               src="/inspire-me-mark.png"
               alt=""
               width={48}
               height={48}
+              loading="lazy"
               className="shrink-0 rounded-sm bg-white object-contain"
             />
             <span>Inspire Me Coaching Community</span>
@@ -42,7 +43,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h2 className="[font-family:var(--font-playfair),Georgia,serif] text-lg font-bold">Quick Links</h2>
+          <h2 className="[font-family:var(--font-display),Georgia,serif] text-lg font-bold">Quick Links</h2>
           <nav className="mt-4 flex flex-col gap-2" aria-label="Footer navigation">
             {navigation.map((item) => (
               <Link
@@ -57,7 +58,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h2 className="[font-family:var(--font-playfair),Georgia,serif] text-lg font-bold">Programs</h2>
+          <h2 className="[font-family:var(--font-display),Georgia,serif] text-lg font-bold">Programs</h2>
           <nav className="mt-4 flex flex-col gap-2" aria-label="Programs">
             {programs.map((program) => (
               <Link
@@ -72,7 +73,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h2 className="[font-family:var(--font-playfair),Georgia,serif] text-lg font-bold">Contact</h2>
+          <h2 className="[font-family:var(--font-display),Georgia,serif] text-lg font-bold">Contact</h2>
           <div className="mt-4 flex flex-col gap-2 text-sm text-background/80">
             {/* TODO: replace with the real email address */}
             <a

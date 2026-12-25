@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import FadeUp from "@/components/motion/FadeUp";
 
 export default function Introduction() {
   return (
-    <section className="bg-background py-16 text-foreground md:py-24">
+    <FadeUp as="section" className="bg-background py-16 text-foreground md:py-24">
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-6 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <div className="overflow-hidden rounded-md border border-border/60 bg-secondary/20">
@@ -13,6 +14,7 @@ export default function Introduction() {
               alt="Stock portrait illustrating the coaching journey"
               width={900}
               height={1200}
+              loading="lazy"
               sizes="(max-width: 1024px) 100vw, 42vw"
               className="aspect-[3/4] w-full object-cover object-top"
             />
@@ -23,7 +25,7 @@ export default function Introduction() {
           <p className="text-xs font-semibold uppercase tracking-[0.8px] text-foreground/60">
             Unleash Your Potential
           </p>
-          <h2 className="[font-family:var(--font-playfair),Georgia,serif] text-3xl font-medium leading-[34px] text-foreground md:text-[40px] md:leading-[48px]">
+          <h2 className="[font-family:var(--font-display),Georgia,serif] text-3xl font-medium leading-[34px] text-foreground md:text-[40px] md:leading-[48px]">
             A practical, human approach to lasting personal growth.
           </h2>
           <p className="text-lg leading-7 text-foreground/60">
@@ -43,6 +45,6 @@ export default function Introduction() {
           </div>
         </div>
       </div>
-    </section>
+    </FadeUp>
   );
 }
