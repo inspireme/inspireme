@@ -1,0 +1,58 @@
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import type { Enquiry } from '@/lib/enquiries'
+import { getEnquiries } from '@/lib/admin-data'
+
+function formatDate(value: string) {
+  return new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(value))
+}
+
+export default function Dashboard() {
+  const [enquiries, setEnquiries] = useState<Enquiry[] | null>(null)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    let active = true
+    void getEnquiries().then((items) => {
+      if (active) setEnquiries(items)
+    }).catch((reason: unknown) => {
+      if (active) setError(reason instanceof Error ? reason.message : 'Could not load enquiries.')
+    })
+    return () => { active = false }
+  }, [])
+
+  if (error) return <p role="alert" className="rounded-lg border border-red-300 bg-white p-5 text-sm text-red-800">{error}</p>
+  if (!enquiries) return <p className="text-sm text-[#707064]">Loading dashboard...</p>
+
+  const today = new Date().toISOString().slice(0, 10)
+  const weekStart = new Date()
+  weekStart.setUTCDate(weekStart.getUTCDate() - ((weekStart.getUTCDay() + 6) % 7))
+  weekStart.setUTCHours(0, 0, 0, 0)
+  const stats = [
+    { label: 'New enquiries today', value: enquiries.filter((item) => item.created_at.slice(0, 10) === today).length },
+    { label: 'Total this week', value: enquiries.filter((item) => new Date(item.created_at) >= weekStart).length },
+    { label: 'Pending follow-ups', value: enquiries.filter((item) => item.status === 'new' || item.status === 'contacted').length },
+    { label: 'Converted', value: enquiries.filter((item) => item.status === 'converted').length },
+  ]
+  const types = enquiries.reduce<Record<Enquiry['type'], number>>((counts, item) => {
+    counts[item.type] += 1
+    return counts
+  }, { consultation: 0, speaking: 0, contact: 0 })
+
+  return <div>
+    <div className="flex flex-wrap items-end justify-between gap-4">
+      <div><p className="text-sm text-[#707064]">Your community at a glance</p><h1 className="mt-1 font-display text-3xl font-medium">Dashboard</h1></div>
+      <Link to="/admin/enquiries" className="rounded-md bg-[#1E1E1E] px-4 py-2.5 text-sm font-medium text-[#F5F1E8]">View all enquiries</Link>
+    </div>
+    <section className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Enquiry statistics">
+      {stats.map((stat) => <article key={stat.label} className="rounded-lg border border-[#D5D1C7] bg-white p-5"><p className="text-sm text-[#707064]">{stat.label}</p><p className="mt-3 text-3xl font-semibold">{stat.value}</p></article>)}
+    </section>
+    <div className="mt-8 grid gap-6 xl:grid-cols-[minmax(0,1.7fr)_minmax(250px,0.8fr)]">
+      <section className="rounded-lg border border-[#D5D1C7] bg-white">
+        <div className="flex items-center justify-between border-b border-[#E6E2D9] px-5 py-4"><h2 className="font-display text-xl font-medium">Recent enquiries</h2><Link to="/admin/enquiries" className="text-sm font-medium underline underline-offset-4">See all</Link></div>
+        {enquiries.length === 0 ? <p className="px-5 py-8 text-sm text-[#707064]">No enquiries yet. New submissions will appear here.</p> : <ul className="divide-y divide-[#E6E2D9]">{enquiries.slice(0, 5).map((item) => <li key={item.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4"><div className="min-w-0"><Link to={`/admin/enquiries/${item.id}`} className="font-medium hover:underline">{item.name}</Link><p className="mt-1 truncate text-sm text-[#707064]">{item.email} · <span className="capitalize">{item.type}</span></p></div><div className="flex items-center gap-3"><span className="text-xs capitalize">{item.status}</span><time className="text-xs text-[#707064]">{formatDate(item.created_at)}</time></div></li>)}</ul>}
+      </section>
+      <section className="rounded-lg border border-[#D5D1C7] bg-white p-5"><h2 className="font-display text-xl font-medium">Enquiries by type</h2><ul className="mt-5 flex flex-col gap-4">{Object.entries(types).map(([type, count]) => <li key={type} className="flex items-center justify-between text-sm"><span className="capitalize text-[#55554D]">{type}</span><span className="font-semibold">{count}</span></li>)}</ul></section>
+    </div>
+  </div>
+}

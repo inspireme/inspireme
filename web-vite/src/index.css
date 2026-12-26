@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal: #1E1E1E;
+  --color-warm-white: #F5F1E8;
+  --color-stone-grey: #B8B8B0;
+  --color-muted-olive: #A3A380;
+  --color-surface-alt: #EAE5DA;
+  --color-background: #F5F1E8;
+  --color-foreground: #1E1E1E;
+  --color-border: #B8B8B0;
+  --color-primary: #A3A380;
+  --color-primary-foreground: #1E1E1E;
+  --color-secondary: #B8B8B0;
+  --color-secondary-foreground: #1E1E1E;
+  --color-muted: #B8B8B0;
+  --color-muted-foreground: #1E1E1E;
+  --color-input: #B8B8B0;
+  --color-ring: #A3A380;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+}
+
+:root {
+  font-family: var(--font-sans);
+  color: var(--color-charcoal);
+  background: var(--color-warm-white);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-muted-olive);
+  outline-offset: 3px;
+}
+
+::selection {
+  color: var(--color-warm-white);
+  background: var(--color-charcoal);
+}
+
+.marquee-track {
+  animation: brand-marquee 30s linear infinite;
+}
+
+@keyframes brand-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
