@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import FadeUp from "@/components/motion/FadeUp";
 import ParallaxImage from "@/components/motion/ParallaxImage";
+import StockPhoto from "@/components/site/StockPhoto";
 import { getFeaturedAchievement, type Achievement } from "@/lib/data/achievements";
 
 export default function FeaturedAchievement() {
@@ -20,7 +21,7 @@ export default function FeaturedAchievement() {
 
   const summary = achievement.subtitle || achievement.story;
   const facts = [
-    { label: "Result", value: achievement.distance_or_result },
+    { label: "Distance", value: achievement.distance_or_result },
     { label: "Location", value: achievement.location },
     { label: "Date", value: achievement.date_label },
   ].filter((fact) => fact.value);
@@ -60,14 +61,23 @@ export default function FeaturedAchievement() {
         </div>
 
         <div className="order-1 lg:col-span-6 lg:order-2">
-          <div className="overflow-hidden rounded-md border border-border/60 bg-secondary/20">
-            <ParallaxImage
-              src={achievement.image_url || "/images/hero-running.jpg"}
-              alt=""
+          {achievement.image_url ? (
+            <div className="overflow-hidden rounded-md border border-border/60 bg-secondary/20">
+              <ParallaxImage
+                src={achievement.image_url}
+                alt=""
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+          ) : (
+            <StockPhoto
+              src="/images/stock-running-trail.jpg"
+              alt="A runner seen from behind on a red desert trail"
+              aspect="aspect-[4/3]"
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
             />
-          </div>
+          )}
         </div>
       </div>
     </FadeUp>

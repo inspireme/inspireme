@@ -27,7 +27,7 @@ export default function Contact() {
     </header>
     <section className="bg-[#EAE5DA]/40 py-16 md:py-24">
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-6 px-6 lg:grid-cols-12">
-        <ContactDetails mediaItems={mediaItems ?? []} />
+        <ContactDetails mediaItems={mediaItems} />
         <ContactForms program={program} />
       </div>
     </section>

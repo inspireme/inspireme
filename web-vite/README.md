@@ -38,6 +38,21 @@ Supabase provides `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` to Edge Functio
 
 The public `robots.txt` and `sitemap.xml` live in `public/`. The build replaces `%VITE_SITE_URL%` in them with the real domain.
 
+## Photos and achievements
+
+Until the owner's photos arrive, the site uses free stock photos from Unsplash in `public/images/`. Each one is shown with an "Illustrative stock photo" caption (`src/components/site/StockPhoto.tsx`, and `Hero.tsx`). When you replace a photo with a real one, remove its caption too.
+
+| File | Unsplash photo |
+| --- | --- |
+| `stock-running-road.jpg` | `7DCZgKyp8vw` |
+| `stock-running-trail.jpg` | `d3YOebhmzkw` |
+| `stock-audience.jpg` | `F2KRf_QfCqw` |
+| `stock-coaching.jpg` | `W3Jl3jREpDY` |
+| `stock-horizon.jpg` | `kH4U4sn3qt4` |
+| `stock-notebook.jpg` | `I3znq-nBI50` |
+
+The 100 km Dubai run and the Jebel Jais goal are in `src/lib/data/achievements.ts`. An achievement marked as featured in the admin panel replaces the first, and an upcoming achievement replaces the second.
+
 ## Checks
 
 ```sh

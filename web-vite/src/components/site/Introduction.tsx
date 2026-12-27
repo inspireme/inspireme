@@ -1,24 +1,19 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import FadeUp from "@/components/motion/FadeUp";
+import StockPhoto from "@/components/site/StockPhoto";
 
 export default function Introduction() {
   return (
     <FadeUp as="section" className="bg-background py-16 text-foreground md:py-24">
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-6 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
-          <div className="overflow-hidden rounded-md border border-border/60 bg-secondary/20">
-            <Image
-              src="/images/introduction.jpg"
-              alt="Stock portrait illustrating the coaching journey"
-              width={900}
-              height={1200}
-              loading="lazy"
-              sizes="(max-width: 1024px) 100vw, 42vw"
-              className="aspect-[3/4] w-full object-cover object-top"
-            />
-          </div>
+          <StockPhoto
+            src="/images/stock-notebook.jpg"
+            alt="A notebook, a pen and a cup of coffee by a window above a city"
+            aspect="aspect-[4/5]"
+            sizes="(max-width: 1024px) 100vw, 42vw"
+          />
         </div>
 
         <div className="flex max-w-prose flex-col gap-6 lg:col-span-7">
@@ -39,7 +34,7 @@ export default function Introduction() {
               href="/story"
               className="inline-flex items-center gap-2 border-b border-foreground pb-1 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
             >
-              Meet the Coach
+              Read My Story
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>

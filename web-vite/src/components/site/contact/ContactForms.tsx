@@ -1,13 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Check, LoaderCircle } from "lucide-react";
+import { useLocation } from "react-router-dom";
 import Link from "next/link";
 import FadeUp from "@/components/motion/FadeUp";
 import { submitEnquiry } from "@/lib/enquiry-submit";
+import { speakingTopics } from "@/lib/speaking-topics";
+
+export type EnquiryFormType = "consultation" | "speaking";
+
+const topicTitles = speakingTopics.map((topic) => topic.title);
 
 const consultationSchema = z.object({
   name: z.string().min(2, "Please enter your name."),
@@ -16,7 +22,6 @@ const consultationSchema = z.object({
   area: z.enum([
     "Human Potential Coaching",
     "1-1 Public Speaking",
-    "Running Training",
     "Mindset Coaching",
   ]),
   note: z.string().min(10, "Please share a little more detail."),
@@ -31,13 +36,7 @@ const speakingSchema = z.object({
   organisation: z.string().min(2, "Please enter the organisation."),
   eventDate: z.string().min(1, "Please select an event date."),
   audienceSize: z.enum(["Under 50", "50 – 200", "200 – 500", "500+"]),
-  topic: z.enum([
-    "Unleash Your Potential",
-    "The Power of Discipline",
-    "Beyond Your Comfort Zone",
-    "Psychology of Endurance",
-    "From Goals to Achievement",
-  ]),
+  topic: z.enum(topicTitles),
   message: z.string().min(10, "Please add more event details."),
   website: z.string().max(0),
   consent: z.boolean().refine((value) => value, "Consent is required."),
@@ -50,27 +49,31 @@ const fieldClass =
   "mt-2 w-full rounded-sm border border-border bg-background px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/25 focus:shadow-[0_0_0_4px_rgba(163,163,128,0.12)]";
 const errorClass = "mt-1 text-xs text-red-700";
 
-export default function ContactForms({ program }: { program?: string }) {
-  const [active, setActive] = useState<"consultation" | "speaking">(
-    typeof window !== "undefined" && window.location.hash === "#speaking" ? "speaking" : "consultation",
+/** Shows both forms with a switch, or a single form when `only` is set. */
+export default function ContactForms({ program, only }: { program?: string; only?: EnquiryFormType }) {
+  const { hash, key } = useLocation();
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState<EnquiryFormType>(
+    only ?? (hash === "#speaking" ? "speaking" : "consultation"),
   );
 
+  // Links such as /speaking#enquiry open the right form and scroll to it.
   useEffect(() => {
+    if (!["#enquiry", "#consultation", "#speaking"].includes(hash)) return;
     const frame = window.requestAnimationFrame(() => {
-      if (window.location.hash === "#speaking") setActive("speaking");
+      if (!only && hash !== "#enquiry") setActive(hash === "#speaking" ? "speaking" : "consultation");
+      containerRef.current?.scrollIntoView({ block: "start" });
     });
 
     return () => window.cancelAnimationFrame(frame);
-  }, []);
+  }, [hash, key, only]);
 
   const initialArea: ConsultationValues["area"] =
     program === "public-speaking"
       ? "1-1 Public Speaking"
-      : program === "running-training"
-        ? "Running Training"
-        : program === "mindset-coaching"
-          ? "Mindset Coaching"
-          : "Human Potential Coaching";
+      : program === "mindset-coaching"
+        ? "Mindset Coaching"
+        : "Human Potential Coaching";
 
   const consultation = useForm<ConsultationValues>({
     resolver: zodResolver(consultationSchema),
@@ -84,6 +87,11 @@ export default function ContactForms({ program }: { program?: string }) {
       consent: false,
     },
   });
+
+  const { setValue } = consultation;
+  useEffect(() => {
+    setValue("area", initialArea);
+  }, [initialArea, setValue]);
 
   const speaking = useForm<SpeakingValues>({
     resolver: zodResolver(speakingSchema),
@@ -160,17 +168,17 @@ export default function ContactForms({ program }: { program?: string }) {
   };
 
   return (
-    <div className="lg:col-span-7">
-      <div className="rounded-md border border-border bg-background p-8">
+    <div ref={containerRef} className="scroll-mt-24 lg:col-span-7">
+      <div className="rounded-md border border-border bg-background p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border/50 pb-5">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.8px] text-foreground/60">Send a Message</p>
-            <h2 className="[font-family:var(--font-display),Georgia,serif] mt-2 text-[28px] font-medium leading-9">Enquiry Form</h2>
+            <h2 className="[font-family:var(--font-display),Georgia,serif] mt-2 text-[28px] font-medium leading-9">{active === "speaking" ? "Speaking Enquiry" : "Coaching Enquiry"}</h2>
           </div>
-          <div className="flex gap-1" role="tablist" aria-label="Enquiry type">
-            <button type="button" onClick={() => setActive("consultation")} className={`rounded-sm px-4 py-2 text-sm font-semibold ${active === "consultation" ? "bg-primary text-primary-foreground" : "border border-border text-foreground/60"}`}>Consultation</button>
-            <button type="button" onClick={() => setActive("speaking")} className={`rounded-sm px-4 py-2 text-sm font-semibold ${active === "speaking" ? "bg-primary text-primary-foreground" : "border border-border text-foreground/60"}`}>Speaking Enquiry</button>
-          </div>
+          {!only && <div className="flex flex-wrap gap-1" role="group" aria-label="Enquiry type">
+            <button type="button" aria-pressed={active === "consultation"} onClick={() => setActive("consultation")} className={`rounded-sm px-4 py-2 text-sm font-semibold ${active === "consultation" ? "bg-primary text-primary-foreground" : "border border-border text-foreground/60"}`}>Coaching</button>
+            <button type="button" aria-pressed={active === "speaking"} onClick={() => setActive("speaking")} className={`rounded-sm px-4 py-2 text-sm font-semibold ${active === "speaking" ? "bg-primary text-primary-foreground" : "border border-border text-foreground/60"}`}>Speaking</button>
+          </div>}
         </div>
 
         {submitted === "consultation" && active === "consultation" && (
@@ -201,7 +209,6 @@ export default function ContactForms({ program }: { program?: string }) {
               <select className={fieldClass} {...consultation.register("area")}>
                 <option>Human Potential Coaching</option>
                 <option>1-1 Public Speaking</option>
-                <option>Running Training</option>
                 <option>Mindset Coaching</option>
               </select>
             </label>
@@ -226,7 +233,7 @@ export default function ContactForms({ program }: { program?: string }) {
               <label className="text-sm font-semibold">Event date<input type="date" className={fieldClass} {...speaking.register("eventDate")} /><p className={errorClass}>{speaking.formState.errors.eventDate?.message}</p></label>
               <label className="text-sm font-semibold">Audience size<select className={fieldClass} {...speaking.register("audienceSize")}><option>Under 50</option><option>50 – 200</option><option>200 – 500</option><option>500+</option></select></label>
             </div>
-            <label className="text-sm font-semibold">Topic<select className={fieldClass} {...speaking.register("topic")}><option>Unleash Your Potential</option><option>The Power of Discipline</option><option>Beyond Your Comfort Zone</option><option>Psychology of Endurance</option><option>From Goals to Achievement</option></select></label>
+            <label className="text-sm font-semibold">Topic<select className={fieldClass} {...speaking.register("topic")}>{topicTitles.map((topic) => <option key={topic}>{topic}</option>)}</select></label>
             <label className="text-sm font-semibold">Message<textarea rows={4} className={fieldClass} {...speaking.register("message")} placeholder="Share event details, location, and goals..." /><p className={errorClass}>{speaking.formState.errors.message?.message}</p></label>
             <label className="flex items-start gap-3 text-sm text-foreground/70"><input type="checkbox" className="mt-1" {...speaking.register("consent")} /><span>I consent to Inspire Me Coaching Community storing my speaking enquiry details to respond to this request. See our <Link href="/privacy" className="underline underline-offset-2 hover:text-primary">Privacy Policy</Link>.</span></label>
             <p className={errorClass}>{speaking.formState.errors.consent?.message}</p>

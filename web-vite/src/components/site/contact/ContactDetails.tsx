@@ -9,7 +9,7 @@ const socials = [
   { label: "YouTube", href: siteConfig.socials.youtube, Icon: CirclePlay },
 ].filter((social) => social.href);
 
-export default function ContactDetails({ mediaItems }: { mediaItems: MediaItem[] }) {
+export default function ContactDetails({ mediaItems }: { mediaItems: MediaItem[] | null }) {
   return (
     <aside className="flex flex-col gap-6 lg:col-span-5">
       <div className="rounded-md border border-border bg-background p-8">
@@ -38,11 +38,16 @@ export default function ContactDetails({ mediaItems }: { mediaItems: MediaItem[]
         )}
       </div>
 
-      {mediaItems.length > 0 && (
+      {mediaItems && (
         <div className="rounded-md border border-border bg-background p-8">
           <p className="text-xs font-semibold uppercase tracking-[0.8px] text-foreground/60">Interviews &amp; Podcasts</p>
-          <h2 className="[font-family:var(--font-display),Georgia,serif] mt-2 text-[28px] font-medium leading-9">Featured Media</h2>
-          <div className="mt-6 flex flex-col gap-3">
+          <h2 className="[font-family:var(--font-display),Georgia,serif] mt-2 text-[28px] font-medium leading-9">Media</h2>
+          {mediaItems.length === 0 && (
+            <p className="mt-4 text-base leading-[26px] text-foreground/60">
+              Nothing has been published yet. For an interview or podcast request, please get in touch.
+            </p>
+          )}
+          <div className="mt-6 flex flex-col gap-3 empty:hidden">
             {mediaItems.map((item) => {
               const content = (
                 <>

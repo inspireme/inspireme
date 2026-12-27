@@ -6,17 +6,18 @@ import { siteConfig } from "@/lib/site-config";
 const navigation = [
   { label: "Home", href: "/" },
   { label: "My Story", href: "/story" },
-  { label: "Programs", href: "/programs" },
+  { label: "Coaching", href: "/coaching" },
+  { label: "Public Speaking", href: "/speaking" },
   { label: "Achievements", href: "/achievements" },
   { label: "Blog", href: "/blog" },
   { label: "Media & Contact", href: "/contact" },
 ];
 
-const programs = [
-  "Human Potential Coaching",
-  "1-1 Public Speaking",
-  "Running Training",
-  "Mindset Coaching",
+const services = [
+  { label: "90-Day 1:1 Coaching", href: "/coaching" },
+  { label: "Coaching Enquiry", href: "/coaching#enquiry" },
+  { label: "Speaking Topics", href: "/speaking" },
+  { label: "Speaking Enquiry", href: "/speaking#enquiry" },
 ];
 
 const socials = [
@@ -65,15 +66,15 @@ export default function Footer() {
         </div>
 
         <div>
-          <h2 className="[font-family:var(--font-display),Georgia,serif] text-lg font-bold">Programs</h2>
-          <nav className="mt-4 flex flex-col gap-2" aria-label="Programs">
-            {programs.map((program) => (
+          <h2 className="[font-family:var(--font-display),Georgia,serif] text-lg font-bold">Work With Me</h2>
+          <nav className="mt-4 flex flex-col gap-2" aria-label="Services">
+            {services.map((service) => (
               <Link
-                key={program}
-                href="/programs"
+                key={service.label}
+                href={service.href}
                 className="text-sm text-background/80 transition-colors hover:text-primary"
               >
-                {program}
+                {service.label}
               </Link>
             ))}
           </nav>

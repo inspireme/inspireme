@@ -48,7 +48,7 @@ export default function MissionValues() {
             Ready to begin your own chapter?
           </h2>
           <p className="text-lg leading-7 text-foreground/60">
-            Start with a grounded, 15-minute conversation to explore coaching, speaking, or endurance mentorship.
+            Start with a grounded, 15-minute conversation to explore coaching or speaking.
           </p>
           <Link
             href="/contact#consultation"

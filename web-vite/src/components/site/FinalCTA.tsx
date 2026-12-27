@@ -12,17 +12,17 @@ export default function FinalCTA() {
           Start a conversation.
         </h2>
         <p className="max-w-xl text-lg leading-7 text-background/70">
-          Whether you are navigating a personal transition, leading a team, or preparing for a defining endurance goal, let’s talk about your next step.
+          Whether you are navigating a personal transition, leading a team, or planning an event, let’s talk about your next step.
         </p>
         <div className="flex flex-col items-stretch gap-4 pt-2 sm:flex-row">
           <Link
             href="/contact#consultation"
             className="rounded-sm bg-primary px-8 py-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-[#939371]"
           >
-            Book a 15-Minute Free Consultation
+            Start a Conversation
           </Link>
           <Link
-            href="/contact#speaking"
+            href="/speaking#enquiry"
             className="rounded-sm border border-secondary px-8 py-4 text-sm font-semibold text-background transition-colors hover:bg-background hover:text-foreground"
           >
             Invite Me to Speak

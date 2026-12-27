@@ -25,12 +25,12 @@ export default function Hero() {
         transition={reducedMotion ? undefined : { duration: 10, ease: "linear" }}
       >
         <Image
-          src="/images/hero-running.jpg"
+          src="/images/stock-running-road.jpg"
           alt=""
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center"
+          className="object-cover object-center md:object-left"
         />
       </motion.div>
       <div className="absolute inset-0 bg-[#1E1E1E]/70" />
@@ -41,7 +41,7 @@ export default function Hero() {
             HUMAN POTENTIAL COACH · PUBLIC SPEAKER · ENDURANCE RUNNER
           </FadeUp>
 
-          <h1 className="mt-5 text-4xl font-normal leading-tight text-background sm:text-5xl md:text-6xl lg:text-7xl">
+          <h1 className="mt-5 font-display text-[42px] font-normal leading-[1.05] text-background sm:text-6xl md:text-7xl lg:text-[84px]">
             <FadeUp as="span" className="block" delay={0.04}>Your potential is greater</FadeUp>
             <FadeUp as="span" className="block" delay={0.1}>than your current limitations.</FadeUp>
           </h1>
@@ -52,10 +52,10 @@ export default function Hero() {
 
           <FadeUp as="div" delay={0.2} className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center md:justify-start">
             <Link
-              href="/contact#consultation"
+              href="/coaching"
               className="rounded-lg bg-primary px-5 py-3 text-center text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-85"
             >
-              Book a 15-Minute Free Consultation
+              Work With Me
             </Link>
             <Link
               href="/story"
@@ -67,6 +67,7 @@ export default function Hero() {
         </div>
       </div>
 
+      <p className="absolute bottom-3 left-4 z-10 text-xs text-background/70 sm:left-6 lg:left-8">Illustrative stock photo</p>
       <div className="absolute bottom-6 left-1/2 z-10 -translate-x-1/2 text-background/80">
         <ChevronDown className="size-6 animate-bounce" aria-hidden="true" />
       </div>

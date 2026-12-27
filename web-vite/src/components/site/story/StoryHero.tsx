@@ -1,5 +1,5 @@
-import Image from "next/image";
 import FadeUp from "@/components/motion/FadeUp";
+import StockPhoto from "@/components/site/StockPhoto";
 
 export default function StoryHero() {
   return (
@@ -18,16 +18,13 @@ export default function StoryHero() {
         </div>
 
         <div className="lg:col-span-5">
-          <div className="overflow-hidden rounded-md border border-border/60 bg-secondary/20">
-            <Image
-              src="/images/story-portrait.jpg"
-              alt="Editorial stock portrait representing the coaching journey"
-              width={900}
-              height={1200}
-              sizes="(max-width: 1024px) 100vw, 42vw"
-              className="aspect-[3/4] w-full object-cover object-top"
-            />
-          </div>
+          <StockPhoto
+            src="/images/stock-horizon.jpg"
+            alt="A distant figure on a hill, looking at the horizon at sunset"
+            aspect="aspect-[4/5]"
+            sizes="(max-width: 1024px) 100vw, 42vw"
+            priority
+          />
         </div>
       </div>
     </FadeUp>

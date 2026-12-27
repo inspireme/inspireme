@@ -1,16 +1,17 @@
 import { lazy, Suspense, type ReactNode } from 'react'
-import { createBrowserRouter } from 'react-router-dom'
+import { createBrowserRouter, Navigate } from 'react-router-dom'
 
 const SiteLayout = lazy(() => import('./components/site/SiteLayout'))
 const AdminGuard = lazy(() => import('./components/admin/AdminGuard'))
 const Achievements = lazy(() => import('./pages/Achievements'))
 const Blog = lazy(() => import('./pages/Blog'))
 const BlogPost = lazy(() => import('./pages/BlogPost'))
+const Coaching = lazy(() => import('./pages/Coaching'))
 const Contact = lazy(() => import('./pages/Contact'))
 const Home = lazy(() => import('./pages/Home'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 const Privacy = lazy(() => import('./pages/Privacy'))
-const Programs = lazy(() => import('./pages/Programs'))
+const Speaking = lazy(() => import('./pages/Speaking'))
 const Story = lazy(() => import('./pages/Story'))
 const AdminAchievements = lazy(() => import('./pages/admin/Achievements'))
 const AdminBlog = lazy(() => import('./pages/admin/Blog'))
@@ -32,7 +33,10 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: page(<Home />) },
       { path: 'story', element: page(<Story />) },
-      { path: 'programs', element: page(<Programs />) },
+      { path: 'coaching', element: page(<Coaching />) },
+      // The page's old address.
+      { path: 'programs', element: <Navigate to="/coaching" replace /> },
+      { path: 'speaking', element: page(<Speaking />) },
       { path: 'achievements', element: page(<Achievements />) },
       { path: 'blog', element: page(<Blog />) },
       { path: 'blog/:slug', element: page(<BlogPost />) },
