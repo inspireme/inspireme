@@ -10,10 +10,10 @@ export default function StoryHero() {
             My Story &amp; Mission
           </p>
           <h1 className="[font-family:var(--font-display),Georgia,serif] text-[32px] font-medium leading-[38px] md:text-[56px] md:leading-[64px]">
-            I didn’t find my potential in comfort. I built it one honest mile at a time.
+            Human potential, explored through coaching, speaking and endurance.
           </h1>
           <p className="max-w-prose text-lg leading-7 text-foreground/60">
-            Everything I teach as a Human Potential Coach and Public Speaker was tested first on my own doubts, my own setbacks, and long stretches of quiet road where nobody was watching.
+            I am a human potential coach, public speaker and endurance runner, sharing a practical approach to personal growth.
           </p>
         </div>
 

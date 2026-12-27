@@ -1,4 +1,4 @@
-import { Camera, Briefcase, CirclePlay, Mail, MessageCircle, MapPin } from "lucide-react";
+import { Camera, Briefcase, CirclePlay, Mail, MessageCircle } from "lucide-react";
 import Image from "next/image";
 import type { MediaItem } from "@/lib/data/media";
 import { siteConfig } from "@/lib/site-config";
@@ -25,9 +25,6 @@ export default function ContactDetails({ mediaItems }: { mediaItems: MediaItem[]
               <MessageCircle className="size-5 text-foreground/60" /> Message on WhatsApp
             </a>
           )}
-          <p className="flex items-center gap-3 text-base text-foreground/60">
-            <MapPin className="size-5" /> Dubai, United Arab Emirates
-          </p>
         </div>
         {socials.length > 0 && (
           <div className="mt-6 flex flex-wrap gap-3 border-t border-border/40 pt-5">

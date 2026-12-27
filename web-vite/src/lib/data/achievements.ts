@@ -55,36 +55,22 @@ const confirmedRun: Achievement = {
   id: 'confirmed-dubai-100-km',
   category: 'running',
   title: '100 km self-supported run in Dubai',
-  subtitle: 'One hundred kilometres on foot in challenging heat, without outside support.',
+  subtitle: 'A self-supported 100 km run, completed in challenging heat.',
   distance_or_result: '100 km',
   location: 'Dubai',
-  lesson: 'Steady intention, preparation and calm self-talk can carry us far beyond what we once thought possible.',
+  lesson: 'Long-distance running demonstrates consistency, preparation and mental resilience.',
   is_upcoming: false,
   is_featured: true,
 }
 
-// Shown until an upcoming achievement is added in the admin panel.
-const futureGoal: Achievement = {
-  ...emptyDetails,
-  id: 'goal-jebel-jais-100-mile',
-  category: 'running',
-  title: 'Jebel Jais 100-mile ultra',
-  subtitle: 'A future goal. It will move to the completed milestones only after it is finished.',
-  distance_or_result: '100 miles',
-  location: 'Jebel Jais',
-  is_upcoming: true,
-  is_featured: false,
-}
-
 export function groupAchievements(items: Achievement[]) {
   const completed = items.filter((item) => !item.is_upcoming)
-  const upcoming = items.filter((item) => item.is_upcoming)
   const featured = completed.find((item) => item.is_featured) ?? confirmedRun
 
   return {
     featured,
     history: completed.filter((item) => item.id !== featured.id),
-    upcoming: upcoming.length > 0 ? upcoming : [futureGoal],
+    upcoming: items.filter((item) => item.is_upcoming),
   }
 }
 

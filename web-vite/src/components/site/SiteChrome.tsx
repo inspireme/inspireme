@@ -12,10 +12,10 @@ import { siteConfig } from "@/lib/site-config";
 
 const pages: Record<string, { title: string; description?: string }> = {
   "/": { title: "Human Potential Coach, Public Speaker, Endurance Runner" },
-  "/story": { title: "My Story & Mission", description: "The personal journey, mission, vision and values behind Inspire Me Coaching Community." },
+  "/story": { title: "My Story & Mission", description: "The story, mission, vision and values behind Inspire Me Coaching Community." },
   "/coaching": { title: "Coaching", description: "Unleash Your Potential: a 90-day 1:1 coaching programme with four sessions per month, reflection, journaling and check-ins." },
   "/speaking": { title: "Public Speaking", description: "Practical talks about discipline, courage, resilience, growth and meaningful achievement. See the topics and send a speaking enquiry." },
-  "/achievements": { title: "Achievements", description: "Endurance milestones and the lessons behind them, including a self-supported 100 km run in Dubai, and future goals." },
+  "/achievements": { title: "Achievements", description: "Endurance milestones and the lessons behind them, including a self-supported 100 km run in Dubai." },
   "/blog": { title: "Blog" },
   "/contact": { title: "Media & Contact", description: "Send a coaching or speaking enquiry, or find interviews, podcasts and contact details." },
   "/privacy": { title: "Privacy Policy" },

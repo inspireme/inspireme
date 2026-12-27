@@ -17,15 +17,15 @@ const facts = [
 
 const included = [
   "Four one-to-one sessions every month",
-  "Reflection exercises between sessions",
-  "Journaling to track patterns and progress",
-  "Regular check-ins to keep you accountable",
+  "Reflection exercises",
+  "Journaling",
+  "Check-ins",
 ];
 
 const steps = [
   { title: "Send an enquiry", text: "Use the short form below and say what you would like to explore." },
-  { title: "Talk for 15 minutes", text: "A free consultation to see whether the programme is right for you." },
-  { title: "Begin your 90 days", text: "We agree on your focus and schedule four sessions for the first month." },
+  { title: "Talk it through", text: "We discuss your goals and whether the programme is right for you." },
+  { title: "Begin your 90 days", text: "Four one-to-one sessions per month, with reflection, journaling and check-ins." },
 ];
 
 const otherOptions = [
@@ -82,7 +82,7 @@ export default function CoachingProgramme() {
             </dl>
             <h3 className="mt-8 text-xs font-semibold uppercase tracking-[0.8px] text-primary">Who it is for</h3>
             <p className="mt-2 max-w-prose text-lg leading-7 text-background/70">
-              People at a personal or career turning point who are ready to replace hesitation with consistent action.
+              People who want to understand themselves better, challenge limiting beliefs and take intentional action.
             </p>
           </div>
           <div className="rounded-md border border-background/20 p-8 lg:col-span-5">

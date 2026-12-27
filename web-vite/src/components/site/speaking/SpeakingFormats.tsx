@@ -2,14 +2,14 @@ import FadeUp from "@/components/motion/FadeUp";
 import StockPhoto from "@/components/site/StockPhoto";
 
 const formats = [
-  { title: "Keynote", text: "One clear idea for the whole room, for conferences, company events and communities." },
-  { title: "Workshop", text: "A smaller, interactive session where people reflect and apply the ideas to their own goals." },
+  { title: "Shaped around your event", text: "We agree on the format and length together, to suit your programme." },
+  { title: "Shaped around your audience", text: "Share who will be there, and we choose the topic that fits them best." },
 ];
 
 const takeaways = [
-  "Practical ideas they can use the same week",
-  "Honest lessons from endurance, without exaggeration",
-  "A clear first step towards a goal that matters to them",
+  "Practical ideas about discipline, courage, resilience and growth",
+  "Lessons in consistency and preparation from long-distance running",
+  "Encouragement to take intentional action towards a meaningful goal",
 ];
 
 export default function SpeakingFormats() {

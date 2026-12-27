@@ -20,8 +20,8 @@ export default function Coaching() {
     <CoachingProgramme />
     <EnquirySection
       type="consultation"
-      title="Start with an honest conversation."
-      text="Tell me what you want to work on. Your first step is a free 15-minute consultation, with no obligation."
+      title="Start a conversation."
+      text="Tell me what you want to work on, and we can talk about whether the programme is right for you."
       program={searchParams.get('program') ?? undefined}
     />
   </>

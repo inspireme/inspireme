@@ -27,7 +27,7 @@ export default function Introduction() {
             Growth rarely arrives in dramatic overnight breakthroughs. It is built in how you meet resistance on an ordinary Tuesday—and how you keep moving when the finish line is still out of sight.
           </p>
           <p className="text-base leading-[26px] text-foreground/60">
-            Through Inspire Me Coaching Community, I work with founders, leaders, and everyday athletes to strip away noise, clarify what matters, and translate quiet conviction into consistent action.
+            Through Inspire Me Coaching Community, I share a practical approach to personal growth through coaching, speaking and the lessons of long-distance running.
           </p>
           <div className="pt-2">
             <Link

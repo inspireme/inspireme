@@ -51,7 +51,7 @@ Until the owner's photos arrive, the site uses free stock photos from Unsplash i
 | `stock-horizon.jpg` | `kH4U4sn3qt4` |
 | `stock-notebook.jpg` | `I3znq-nBI50` |
 
-The 100 km Dubai run and the Jebel Jais goal are in `src/lib/data/achievements.ts`. An achievement marked as featured in the admin panel replaces the first, and an upcoming achievement replaces the second.
+The confirmed 100 km Dubai run is in `src/lib/data/achievements.ts`. An achievement marked as featured in the admin panel replaces it. Upcoming challenges come only from the admin panel.
 
 ## Checks
 

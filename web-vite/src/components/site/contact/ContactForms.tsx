@@ -216,7 +216,7 @@ export default function ContactForms({ program, only }: { program?: string; only
             <label className="flex items-start gap-3 text-sm text-foreground/70"><input type="checkbox" className="mt-1" {...consultation.register("consent")} /><span>I consent to Inspire Me Coaching Community storing my contact details to reply to this enquiry. See our <Link href="/privacy" className="underline underline-offset-2 hover:text-primary">Privacy Policy</Link>.</span></label>
             <p className={errorClass}>{consultation.formState.errors.consent?.message}</p>
             <button type="submit" disabled={consultation.formState.isSubmitting} className="inline-flex items-center justify-center gap-2 rounded-sm bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-[#939371] disabled:cursor-not-allowed disabled:opacity-60">
-              {consultation.formState.isSubmitting ? <><LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> Sending...</> : submitted === "consultation" ? <><Check className="size-4" aria-hidden="true" /> Sent</> : "Request My Free Consultation"}
+              {consultation.formState.isSubmitting ? <><LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> Sending...</> : submitted === "consultation" ? <><Check className="size-4" aria-hidden="true" /> Sent</> : "Send Coaching Enquiry"}
             </button>
             <p className="text-xs text-foreground/60">Privacy note: Your details are used only to respond to this enquiry and are never shared with third parties.</p>
           </form>

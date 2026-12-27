@@ -89,7 +89,7 @@ export default function AchievementsView({ achievements }: { achievements: Achie
             Milestones are not trophies. They are lessons earned on the road.
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-7 text-foreground/60">
-            Endurance matters to me because it is honest. The distance does not care about excuses, and it shows what consistency, preparation and a calm mind can do.
+            Endurance challenges show commitment, consistency and mental resilience in action. This page tells the story behind each milestone, not just the numbers.
           </p>
         </div>
       </header>
@@ -178,6 +178,11 @@ export default function AchievementsView({ achievements }: { achievements: Achie
             />
           </div>
           <ul className="flex flex-col gap-6 lg:col-span-7">
+            {upcoming.length === 0 && (
+              <li className="text-lg leading-7 text-foreground/60">
+                Future challenges will be shared here once they are confirmed. They stay marked as upcoming until they are completed.
+              </li>
+            )}
             {upcoming.map((item) => (
               <li key={item.id} className="rounded-md border border-dashed border-foreground/50 p-6 sm:p-8">
                 <p className="inline-block rounded-sm border border-foreground/50 px-3 py-1 text-xs font-semibold">Upcoming, not yet completed</p>

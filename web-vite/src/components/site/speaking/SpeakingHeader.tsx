@@ -8,10 +8,10 @@ export default function SpeakingHeader() {
         <div className="flex flex-col gap-6 lg:col-span-6">
           <p className="text-xs font-semibold uppercase tracking-[0.8px] text-primary">Public Speaking</p>
           <h1 className="font-display text-[32px] font-medium leading-[38px] md:text-[56px] md:leading-[64px]">
-            Ideas people can use when things get hard.
+            Practical ideas for growth and meaningful achievement.
           </h1>
           <p className="max-w-prose text-lg leading-7 text-background/70">
-            Practical talks about discipline, courage, resilience, growth and meaningful achievement.
+            Talks about discipline, courage, resilience and the lessons of endurance.
           </p>
           <div>
             <Link

@@ -1,22 +1,22 @@
 export const speakingTopics = [
   {
     title: 'Unleash Your Potential',
-    description: 'Recognising the beliefs that hold us back, and taking intentional action beyond them.',
+    description: 'Understanding yourself, challenging limiting beliefs and taking intentional action.',
   },
   {
     title: 'The Power of Discipline',
-    description: 'Why small, kept promises outlast motivation, and how consistency is built one ordinary day at a time.',
+    description: 'How discipline and consistency support personal growth.',
   },
   {
     title: 'Beyond Your Comfort Zone',
-    description: 'Meeting discomfort with courage, and learning to treat it as the place where growth begins.',
+    description: 'Courage, and why growth asks us to go beyond what is comfortable.',
   },
   {
     title: 'Psychology of Endurance',
-    description: 'What long-distance running teaches about preparation, patience and mental resilience.',
+    description: 'What long-distance running shows about consistency, preparation and mental resilience.',
   },
   {
     title: 'From Goals to Achievement',
-    description: 'Turning a meaningful ambition into a clear plan, and a plan into steady progress.',
+    description: 'Moving from a meaningful ambition to intentional action and achievement.',
   },
 ] as const

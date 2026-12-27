@@ -1,43 +1,34 @@
 import FadeUp from "@/components/motion/FadeUp";
 
-const chapters = [
+// Only facts from the presentation. Replace with the author's own words once provided.
+const chapters: { chapter: string; title: string; primary: string; secondary?: string }[] = [
   {
     chapter: "Chapter I",
-    title: "Where I Started",
-    primary:
-      "For years I measured my life by external expectations—checking the right boxes while quietly feeling disconnected from my own voice. I knew I was capable of more, yet I kept waiting for permission or the “right” moment to begin.",
-    secondary:
-      "At the time, running felt foreign and speaking in front of a room felt intimidating. Both were mirrors showing me how easily I negotiated with my own limits.",
+    title: "Where It Starts",
+    primary: "Everything here starts with one belief: your potential is greater than your current limitations.",
+    secondary: "It connects the three parts of my work: human potential coaching, public speaking and endurance running.",
   },
   {
     chapter: "Chapter II",
-    title: "What Challenged Me",
-    primary:
-      "The hardest barrier was never physical—it was the internal narrative that told me to stop when things grew uncomfortable, uncertain, or lonely.",
-    secondary:
-      "Early endurance training stripped away every excuse. In the heat of Dubai, with kilometers left and no crowd cheering, I had to face the gap between who I claimed to be and how I responded under pressure.",
+    title: "The Challenge",
+    primary: "Endurance puts that belief to the test. I completed a self-supported 100 km run in Dubai, in challenging heat.",
+    secondary: "A distance like that calls for consistency, preparation and mental resilience.",
   },
   {
     chapter: "Chapter III",
-    title: "What Changed",
-    primary:
-      "Everything shifted when I stopped chasing overnight transformation and committed to daily, measurable honesty—showing up to train, journaling my patterns, and stepping onto small stages before I felt ready.",
-    secondary:
-      "Completing a self-supported 100 km run in Dubai wasn’t a stunt; it was proof that steady intention, preparation, and calm self-talk can carry us far beyond what we once thought possible.",
+    title: "What Creates Change",
+    primary: "Change begins with understanding yourself, challenging limiting beliefs and taking intentional action.",
   },
   {
     chapter: "Chapter IV",
-    title: "What I Learned",
-    primary:
-      "I learned that potential is rarely blocked by a lack of talent. It is blocked by unexamined beliefs, scattered focus, and the fear of being seen trying.",
-    secondary:
-      "When you pair self-awareness with deliberate action, confidence stops being a mood—it becomes a byproduct of kept promises.",
+    title: "The Lessons",
+    primary: "Discipline, preparation, patience and resilience.",
+    secondary: "These are the lessons of long-distance running, and they apply to any meaningful ambition.",
   },
   {
     chapter: "Chapter V",
-    title: "How I Now Help Others",
-    primary:
-      "Today, through Inspire Me Coaching Community, I walk alongside individuals, leaders, and speakers as they dismantle limiting stories, build practical discipline, and step into work that feels deeply aligned.",
+    title: "How I Help Others",
+    primary: "I share these lessons through one-to-one coaching and public speaking, to help people unlock their highest potential.",
   },
 ];
 
@@ -50,7 +41,7 @@ export default function StoryArc() {
             {index === 2 && (
               <FadeUp as="aside" className="mb-12 rounded-md border border-border/60 bg-[#EAE5DA]/60 p-8">
                 <blockquote className="text-3xl font-normal italic leading-tight text-foreground md:text-4xl">
-                  “Discipline is not punishment. It is the quiet promise you keep to yourself when motivation disappears.”
+                  “Your potential is greater than your current limitations.”
                 </blockquote>
               </FadeUp>
             )}

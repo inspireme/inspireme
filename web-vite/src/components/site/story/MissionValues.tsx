@@ -48,13 +48,13 @@ export default function MissionValues() {
             Ready to begin your own chapter?
           </h2>
           <p className="text-lg leading-7 text-foreground/60">
-            Start with a grounded, 15-minute conversation to explore coaching or speaking.
+            Start a conversation about coaching or speaking.
           </p>
           <Link
             href="/contact#consultation"
             className="rounded-sm bg-primary px-8 py-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-[#939371]"
           >
-            Book a 15-Minute Free Consultation
+            Start a Conversation
           </Link>
         </div>
       </FadeUp>

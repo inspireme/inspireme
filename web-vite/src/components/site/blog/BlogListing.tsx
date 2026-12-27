@@ -36,7 +36,7 @@ export default function BlogListing({ posts }: { posts: PublicBlogPost[] }) {
             Field notes on discipline, endurance, and human potential.
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-7 text-foreground/60">
-            Practical essays shaped by coaching conversations, long desert miles, and the quiet work of personal growth.
+            Practical ideas about discipline, courage, resilience and personal growth.
           </p>
           {posts.length > 0 && (
             <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter articles by category">
