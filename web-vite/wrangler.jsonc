@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Must match the Worker name in the Cloudflare dashboard.
+  "name": "inspire-me",
+  "compatibility_date": "2026-12-01",
+  // Static assets only: there is no Worker script. The backend is Supabase.
+  "assets": {
+    "directory": "./dist",
+    // Paths that match no file get index.html, so React Router can handle them.
+    "not_found_handling": "single-page-application"
+  }
+}

@@ -1,11 +1,12 @@
-const fallbackUrl = 'https://inspiremecc.vercel.app'
+// Production builds always have VITE_SITE_URL: build-env.ts checks it.
+const siteUrl = import.meta.env.VITE_SITE_URL || window.location.origin
 
 export const siteConfig = {
   name: 'Inspire Me Coaching Community',
   shortName: 'Inspire Me',
   description:
     'Your potential is greater than your current limitations. Human Potential Coach, Public Speaker and Endurance Runner.',
-  url: (import.meta.env.VITE_SITE_URL || fallbackUrl).replace(/\/+$/, ''),
+  url: siteUrl.replace(/\/+$/, ''),
   ogImage: '/images/og-default.jpg',
   twitterHandle: '@TODO',
   email: 'hello@inspiremecoaching.com',
