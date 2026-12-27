@@ -2,15 +2,15 @@
 -- not exists" skipped it: event_date is text, and phone, message and source_page
 -- are nullable. This brings it to the shape that 001 declares.
 -- It never edits rows: if existing data does not fit, it stops and changes nothing.
-
-begin;
-
-lock table public.enquiries in access exclusive mode;
+-- No begin/commit here: Supabase runs each migration file in one transaction.
 
 do $$
 declare
   v_bad bigint;
 begin
+  -- Blocks writes between the checks and the changes below.
+  lock table public.enquiries in access exclusive mode;
+
   select count(*) into v_bad
   from public.enquiries
   where phone is null or message is null or source_page is null;
@@ -38,5 +38,3 @@ alter table public.enquiries
   alter column phone set not null,
   alter column message set not null,
   alter column source_page set not null;
-
-commit;

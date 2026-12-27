@@ -1,7 +1,6 @@
 -- Replaces every policy and API grant on the four application tables.
 -- Requires 003 (server-side enquiry insert) and 004 (private.is_admin).
-
-begin;
+-- No begin/commit here: Supabase runs each migration file in one transaction.
 
 -- Permissive policies are combined with OR, so one forgotten policy reopens the
 -- table. The live database has policies that are in no migration file, therefore
@@ -109,5 +108,3 @@ create policy media_items_admin_delete on public.media_items
 -- Tables created later by this role start with no API access at all. (The live
 -- defaults include TRUNCATE, which row level security does not cover.)
 alter default privileges in schema public revoke all on tables from anon, authenticated;
-
-commit;

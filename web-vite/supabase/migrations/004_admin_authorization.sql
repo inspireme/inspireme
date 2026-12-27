@@ -1,8 +1,7 @@
 -- Admin identity. Being signed in is not enough: a user is an admin only when
 -- their auth.users id is listed in private.admin_users.
 -- This migration adds nobody. Run supabase/admin/grant_admin.sql afterwards.
-
-begin;
+-- No begin/commit here: Supabase runs each migration file in one transaction.
 
 -- "private" is not in the Data API's exposed schemas, so PostgREST cannot reach it.
 create schema if not exists private;
@@ -54,5 +53,3 @@ $$;
 
 revoke all on function public.is_admin() from public, anon, authenticated, service_role;
 grant execute on function public.is_admin() to authenticated;
-
-commit;

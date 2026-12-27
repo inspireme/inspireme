@@ -45,6 +45,22 @@ function jsonResponse(body: unknown, status: number) {
   })
 }
 
+// Prefers the new secret key. The legacy service_role key is only a fallback,
+// because Supabase is retiring it.
+function getServerKey(): string | undefined {
+  const secretKeys = Deno.env.get('SUPABASE_SECRET_KEYS')
+  if (secretKeys) {
+    try {
+      const key: unknown = JSON.parse(secretKeys)?.default
+      if (typeof key === 'string' && key) return key
+    } catch {
+      // Never log the value or the parse error: both can contain the key.
+      console.error('SUPABASE_SECRET_KEYS is not valid JSON.')
+    }
+  }
+  return Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
+}
+
 async function hashIp(ip: string, secret: string): Promise<string> {
   const encoder = new TextEncoder()
   const key = await crypto.subtle.importKey(
@@ -82,9 +98,9 @@ Deno.serve(async (request: Request) => {
   }
 
   const supabaseUrl = Deno.env.get('SUPABASE_URL')
-  const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
+  const serverKey = getServerKey()
   const rateLimitSecret = Deno.env.get('ENQUIRY_RATE_LIMIT_SECRET')
-  if (!supabaseUrl || !serviceRoleKey || !rateLimitSecret) {
+  if (!supabaseUrl || !serverKey || !rateLimitSecret) {
     console.error('Enquiry function is missing required Supabase or rate-limit configuration.')
     return jsonResponse({ ok: false, error: 'The enquiry service is not configured.' }, 503)
   }
@@ -96,7 +112,7 @@ Deno.serve(async (request: Request) => {
     || 'unknown'
 
   try {
-    const supabase = createClient(supabaseUrl, serviceRoleKey, {
+    const supabase = createClient(supabaseUrl, serverKey, {
       auth: { autoRefreshToken: false, persistSession: false },
     })
     const ipHash = await hashIp(clientIp, rateLimitSecret)
