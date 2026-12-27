@@ -25,7 +25,7 @@ export default function Philosophy() {
           </span>
         </Marquee>
         <p className="max-w-xl text-base leading-[26px] text-foreground/60">
-          Five principles practiced daily—never as slogans, always as standards.
+          Five principles that connect the coaching, the speaking and the running.
         </p>
       </div>
     </FadeUp>

@@ -9,9 +9,9 @@ import { useEffect, useState } from "react";
 const navigation = [
   { label: "Home", href: "/" },
   { label: "My Story", href: "/story" },
-  { label: "Programs", href: "/programs" },
+  { label: "Coaching", href: "/coaching" },
+  { label: "Public Speaking", href: "/speaking" },
   { label: "Achievements", href: "/achievements" },
-  { label: "Blog", href: "/blog" },
   { label: "Media & Contact", href: "/contact" },
 ];
 
@@ -72,7 +72,7 @@ export default function Header() {
           href="/contact#consultation"
           className="hidden rounded-lg bg-primary px-4 py-2.5 text-center text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-85 xl:block"
         >
-          Book a 15-Minute Free Consultation
+          Work With Me
         </Link>
 
         <button
@@ -109,7 +109,7 @@ export default function Header() {
               className="mt-4 rounded-lg bg-primary px-4 py-3 text-center text-sm font-semibold text-primary-foreground"
               onClick={() => setMenuOpen(false)}
             >
-              Book a 15-Minute Free Consultation
+              Work With Me
             </Link>
           </div>
         </nav>

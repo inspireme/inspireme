@@ -11,16 +11,16 @@ export default function StoryTeaser() {
             My Story
           </p>
           <p className="text-sm leading-[22px] text-background/70">
-            Why the work began
+            The idea behind the work
           </p>
         </div>
 
         <div className="flex flex-col gap-6 lg:col-span-8">
-          <blockquote className="text-3xl font-normal italic leading-[1.15] text-background md:text-[44px] md:leading-[1.15]">
-            “I didn’t start running to collect medals. I started to discover who I become when the easy excuses run out.”
-          </blockquote>
+          <p className="text-3xl font-normal italic leading-[1.15] text-background md:text-[44px] md:leading-[1.15]">
+            Endurance teaches consistency, preparation and mental resilience.
+          </p>
           <p className="max-w-prose text-lg leading-7 text-background/70">
-            Before coaching others, I had to confront my own ceilings—learning how discipline creates freedom, and how small, unglamorous commitments reshape an entire life.
+            I bring those lessons into coaching and speaking, to help people understand themselves, challenge limiting beliefs and take intentional action.
           </p>
           <div className="pt-2">
             <Link

@@ -1,18 +1,26 @@
-const fallbackUrl = 'https://inspiremecc.vercel.app'
+// Production builds always have VITE_SITE_URL: build-env.ts checks it.
+const siteUrl = import.meta.env.VITE_SITE_URL || window.location.origin
+
+// The site hides every link that is empty. Fill in only real addresses.
+const links: Record<'whatsapp' | 'instagram' | 'linkedin' | 'youtube', string> = {
+  whatsapp: '',
+  instagram: '',
+  linkedin: '',
+  youtube: '',
+}
 
 export const siteConfig = {
   name: 'Inspire Me Coaching Community',
   shortName: 'Inspire Me',
   description:
     'Your potential is greater than your current limitations. Human Potential Coach, Public Speaker and Endurance Runner.',
-  url: (import.meta.env.VITE_SITE_URL || fallbackUrl).replace(/\/+$/, ''),
+  url: siteUrl.replace(/\/+$/, ''),
   ogImage: '/images/og-default.jpg',
-  twitterHandle: '@TODO',
-  email: 'hello@inspiremecoaching.com',
-  whatsapp: 'https://wa.me/',
+  email: 'inspiremecc@gmail.com',
+  whatsapp: links.whatsapp,
   socials: {
-    instagram: 'https://instagram.com/',
-    linkedin: 'https://linkedin.com/',
-    youtube: 'https://youtube.com/',
+    instagram: links.instagram,
+    linkedin: links.linkedin,
+    youtube: links.youtube,
   },
 } as const

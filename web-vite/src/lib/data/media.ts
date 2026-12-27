@@ -1,5 +1,4 @@
 import { getSupabaseBrowserClient } from '../supabase'
-import { mockMediaItems } from './mock-content'
 
 export const mediaTypes = ['interview', 'podcast', 'article', 'social'] as const
 export type MediaType = (typeof mediaTypes)[number]
@@ -16,9 +15,6 @@ export type MediaItem = {
 }
 
 export async function getPublishedMediaItems(): Promise<MediaItem[]> {
-  if (!import.meta.env.VITE_SUPABASE_URL || !import.meta.env.VITE_SUPABASE_ANON_KEY) {
-    return mockMediaItems.filter((item) => item.published)
-  }
   try {
     const { data, error } = await getSupabaseBrowserClient()
       .from('media_items')
@@ -27,12 +23,10 @@ export async function getPublishedMediaItems(): Promise<MediaItem[]> {
       .order('sort_order', { ascending: true })
       .order('created_at', { ascending: false })
     if (error) throw error
-    return data?.length
-      ? (data as MediaItem[])
-      : mockMediaItems.filter((item) => item.published)
+    return (data ?? []) as MediaItem[]
   } catch (error) {
-    console.warn('Using sample media items because Supabase is unavailable:', error)
-    return mockMediaItems.filter((item) => item.published)
+    console.warn('Could not load media items:', error)
+    return []
   }
 }
 

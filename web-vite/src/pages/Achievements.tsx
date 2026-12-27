@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import AchievementTabs from '@/components/site/achievements/AchievementTabs'
+import AchievementsView from '@/components/site/achievements/AchievementsView'
 import { AchievementsSkeleton } from '@/components/motion/ContentSkeletons'
 import { getAchievements, type Achievement } from '@/lib/data/achievements'
 
@@ -14,5 +14,5 @@ export default function Achievements() {
     return () => { active = false }
   }, [])
 
-  return achievements ? <AchievementTabs achievements={achievements} /> : <AchievementsSkeleton />
+  return achievements ? <AchievementsView achievements={achievements} /> : <AchievementsSkeleton />
 }

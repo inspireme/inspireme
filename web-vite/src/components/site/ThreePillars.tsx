@@ -5,28 +5,28 @@ import Reveal from "@/components/motion/Reveal";
 
 const pillars = [
   {
-    title: "Coaching",
+    title: "Human Potential",
     description:
-      "One-on-one human potential coaching focused on clarity, self-leadership, and sustainable habits that hold under real-world pressure.",
+      "One-to-one coaching that helps you understand yourself, challenge limiting beliefs and take intentional action.",
     icon: Brain,
-    href: "/programs",
-    linkText: "Explore Programs",
+    href: "/coaching",
+    linkText: "Explore Coaching",
   },
   {
-    title: "Speaking",
+    title: "Public Speaking",
     description:
-      "Keynotes and leadership workshops translating endurance lessons into practical frameworks for resilience, focus, and team culture.",
+      "Practical ideas about discipline, courage, resilience, growth and meaningful achievement, for events and teams.",
     icon: MicVocal,
-    href: "/contact#speaking",
-    linkText: "Invite to Speak",
+    href: "/speaking",
+    linkText: "See Speaking Topics",
   },
   {
     title: "Endurance",
     description:
-      "Self-supported ultra-distance challenges used as a living laboratory for mental steadiness, pacing, and overcoming perceived limits.",
+      "Lessons from long-distance running that demonstrate consistency, preparation and mental resilience.",
     icon: Footprints,
     href: "/achievements",
-    linkText: "See Milestones",
+    linkText: "See Achievements",
   },
 ];
 

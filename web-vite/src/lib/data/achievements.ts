@@ -1,5 +1,4 @@
 import { getSupabaseBrowserClient } from '../supabase'
-import { mockAchievements } from './mock-content'
 
 export const achievementCategories = ['speaking', 'running', 'certificates'] as const
 export type AchievementCategory = (typeof achievementCategories)[number]
@@ -24,9 +23,6 @@ export type Achievement = {
 export async function getAchievements(
   category?: AchievementCategory,
 ): Promise<Achievement[]> {
-  if (!import.meta.env.VITE_SUPABASE_URL || !import.meta.env.VITE_SUPABASE_ANON_KEY) {
-    return mockAchievements.filter((item) => !category || item.category === category)
-  }
   try {
     let query = getSupabaseBrowserClient()
       .from('achievements')
@@ -40,32 +36,44 @@ export async function getAchievements(
 
     const { data, error } = await query
     if (error) throw error
-    return data?.length
-      ? (data as Achievement[])
-      : mockAchievements.filter((item) => !category || item.category === category)
+    return (data ?? []) as Achievement[]
   } catch (error) {
-    console.warn('Using sample achievements because Supabase is unavailable:', error)
-    return mockAchievements.filter((item) => !category || item.category === category)
+    console.warn('Could not load achievements:', error)
+    return []
   }
 }
 
-export async function getFeaturedAchievement(): Promise<Achievement | null> {
-  if (!import.meta.env.VITE_SUPABASE_URL || !import.meta.env.VITE_SUPABASE_ANON_KEY) {
-    return mockAchievements.find((item) => item.is_featured) ?? null
+const emptyDetails = {
+  date_label: null, story: null, lesson: null, image_url: null, sort_order: null, created_at: null,
+}
+
+// Confirmed by the site owner. Add the date, route and duration only after they are
+// verified: create the achievement in the admin panel and mark it as featured, and
+// that entry replaces this one.
+const confirmedRun: Achievement = {
+  ...emptyDetails,
+  id: 'confirmed-dubai-100-km',
+  category: 'running',
+  title: '100 km self-supported run in Dubai',
+  subtitle: 'A self-supported 100 km run, completed in challenging heat.',
+  distance_or_result: '100 km',
+  location: 'Dubai',
+  lesson: 'Long-distance running demonstrates consistency, preparation and mental resilience.',
+  is_upcoming: false,
+  is_featured: true,
+}
+
+export function groupAchievements(items: Achievement[]) {
+  const completed = items.filter((item) => !item.is_upcoming)
+  const featured = completed.find((item) => item.is_featured) ?? confirmedRun
+
+  return {
+    featured,
+    history: completed.filter((item) => item.id !== featured.id),
+    upcoming: items.filter((item) => item.is_upcoming),
   }
-  try {
-    const supabase = getSupabaseBrowserClient()
-    const { data, error } = await supabase
-      .from('achievements')
-      .select('*')
-      .eq('is_featured', true)
-      .order('sort_order', { ascending: true })
-      .limit(1)
-      .maybeSingle()
-    if (error) throw error
-    return (data as Achievement | null) ?? mockAchievements.find((item) => item.is_featured) ?? null
-  } catch (error) {
-    console.warn('Using sample featured achievement because Supabase is unavailable:', error)
-    return mockAchievements.find((item) => item.is_featured) ?? null
-  }
+}
+
+export async function getFeaturedAchievement(): Promise<Achievement> {
+  return groupAchievements(await getAchievements()).featured
 }

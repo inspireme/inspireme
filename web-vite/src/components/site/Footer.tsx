@@ -1,22 +1,30 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Briefcase, Camera, CirclePlay } from "lucide-react";
+import { siteConfig } from "@/lib/site-config";
 
 const navigation = [
   { label: "Home", href: "/" },
   { label: "My Story", href: "/story" },
-  { label: "Programs", href: "/programs" },
+  { label: "Coaching", href: "/coaching" },
+  { label: "Public Speaking", href: "/speaking" },
   { label: "Achievements", href: "/achievements" },
   { label: "Blog", href: "/blog" },
   { label: "Media & Contact", href: "/contact" },
 ];
 
-const programs = [
-  "Human Potential Coaching",
-  "1-1 Public Speaking",
-  "Running Training",
-  "Mindset Coaching",
+const services = [
+  { label: "90-Day 1:1 Coaching", href: "/coaching" },
+  { label: "Coaching Enquiry", href: "/coaching#enquiry" },
+  { label: "Speaking Topics", href: "/speaking" },
+  { label: "Speaking Enquiry", href: "/speaking#enquiry" },
 ];
+
+const socials = [
+  { label: "Instagram", href: siteConfig.socials.instagram, Icon: Camera },
+  { label: "LinkedIn", href: siteConfig.socials.linkedin, Icon: Briefcase },
+  { label: "YouTube", href: siteConfig.socials.youtube, Icon: CirclePlay },
+].filter((social) => social.href);
 
 export default function Footer() {
   return (
@@ -58,15 +66,15 @@ export default function Footer() {
         </div>
 
         <div>
-          <h2 className="[font-family:var(--font-display),Georgia,serif] text-lg font-bold">Programs</h2>
-          <nav className="mt-4 flex flex-col gap-2" aria-label="Programs">
-            {programs.map((program) => (
+          <h2 className="[font-family:var(--font-display),Georgia,serif] text-lg font-bold">Work With Me</h2>
+          <nav className="mt-4 flex flex-col gap-2" aria-label="Services">
+            {services.map((service) => (
               <Link
-                key={program}
-                href="/programs"
+                key={service.label}
+                href={service.href}
                 className="text-sm text-background/80 transition-colors hover:text-primary"
               >
-                {program}
+                {service.label}
               </Link>
             ))}
           </nav>
@@ -77,54 +85,39 @@ export default function Footer() {
           <div className="mt-4 flex flex-col gap-2 text-sm text-background/80">
             {/* TODO: replace with the real email address */}
             <a
-              href="mailto:hello@inspiremecoaching.com"
+              href="mailto:inspiremecc@gmail.com"
               className="transition-colors hover:text-primary"
             >
-              hello@inspiremecoaching.com
+              inspiremecc@gmail.com
             </a>
-            {/* TODO: replace with the real WhatsApp number */}
-            <a
-              href="https://wa.me/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-primary"
-            >
-              WhatsApp
-            </a>
+            {siteConfig.whatsapp && (
+              <a
+                href={siteConfig.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-primary"
+              >
+                WhatsApp
+              </a>
+            )}
           </div>
 
-          <div className="mt-5 flex items-center gap-3">
-            {/* TODO: replace with the real Instagram URL */}
-            <a
-              href="https://instagram.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-              className="text-background/80 transition-colors hover:text-primary"
-            >
-              <Camera className="size-5" />
-            </a>
-            {/* TODO: replace with the real LinkedIn URL */}
-            <a
-              href="https://linkedin.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="text-background/80 transition-colors hover:text-primary"
-            >
-              <Briefcase className="size-5" />
-            </a>
-            {/* TODO: replace with the real YouTube URL */}
-            <a
-              href="https://youtube.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="YouTube"
-              className="text-background/80 transition-colors hover:text-primary"
-            >
-              <CirclePlay className="size-5" />
-            </a>
-          </div>
+          {socials.length > 0 && (
+            <div className="mt-5 flex items-center gap-3">
+              {socials.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="text-background/80 transition-colors hover:text-primary"
+                >
+                  <Icon className="size-5" />
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
