@@ -32,9 +32,12 @@ supabase db push
 supabase functions deploy submit-enquiry
 supabase functions deploy health
 supabase secrets set ENQUIRY_RATE_LIMIT_SECRET=<long-random-secret>
+supabase secrets set RESEND_API_KEY=<resend-sending-key>
 ```
 
 Supabase provides `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` to Edge Functions. Ensure those secrets are available to `submit-enquiry`, and configure a long random `ENQUIRY_RATE_LIMIT_SECRET`. The health endpoint is `https://<project-ref>.supabase.co/functions/v1/health`.
+
+After an enquiry is saved, `submit-enquiry` emails the owner through Resend (`notify.ts`). The Resend account must belong to the address that receives the emails, unless a domain is verified in Resend. If `RESEND_API_KEY` is missing or Resend fails, the enquiry is still saved and the reason is in the function logs.
 
 The public `robots.txt` and `sitemap.xml` live in `public/`. The build replaces `%VITE_SITE_URL%` in them with the real domain.
 

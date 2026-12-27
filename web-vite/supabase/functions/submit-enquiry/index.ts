@@ -1,5 +1,6 @@
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { z } from 'npm:zod@4'
+import { notifyOwner } from './notify.ts'
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -171,6 +172,8 @@ Deno.serve(async (request: Request) => {
       console.error('Could not save enquiry:', insertError.message)
       return jsonResponse({ ok: false, error: 'We couldn’t send your enquiry right now. Please try again.' }, 500)
     }
+    // Runs after the response, so a slow or failed email never affects the visitor.
+    EdgeRuntime.waitUntil(notifyOwner(data, new Date(), Deno.env.get('RESEND_API_KEY')))
     return jsonResponse({ ok: true }, 201)
   } catch (error) {
     console.error('Enquiry function failed:', error)
