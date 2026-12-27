@@ -13,6 +13,9 @@ import { speakingTopics } from "@/lib/speaking-topics";
 
 export type EnquiryFormType = "consultation" | "speaking";
 
+const privacyNote =
+  "Privacy note: Your details are used only to respond to this enquiry. Trusted third-party service providers may process them for us, to store the enquiry and deliver it by email.";
+
 const topicTitles = speakingTopics.map((topic) => topic.title);
 
 const consultationSchema = z.object({
@@ -218,7 +221,7 @@ export default function ContactForms({ program, only }: { program?: string; only
             <button type="submit" disabled={consultation.formState.isSubmitting} className="inline-flex items-center justify-center gap-2 rounded-sm bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-[#939371] disabled:cursor-not-allowed disabled:opacity-60">
               {consultation.formState.isSubmitting ? <><LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> Sending...</> : submitted === "consultation" ? <><Check className="size-4" aria-hidden="true" /> Sent</> : "Send Coaching Enquiry"}
             </button>
-            <p className="text-xs text-foreground/60">Privacy note: Your details are used only to respond to this enquiry and are never shared with third parties.</p>
+            <p className="text-xs text-foreground/60">{privacyNote}</p>
           </form>
         ) : (
           <form id="speaking" className="mt-6 flex flex-col gap-4" onSubmit={speaking.handleSubmit(submitSpeaking)}>
@@ -240,7 +243,7 @@ export default function ContactForms({ program, only }: { program?: string; only
             <button type="submit" disabled={speaking.formState.isSubmitting} className="inline-flex items-center justify-center gap-2 rounded-sm bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-[#939371] disabled:cursor-not-allowed disabled:opacity-60">
               {speaking.formState.isSubmitting ? <><LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> Sending...</> : submitted === "speaking" ? <><Check className="size-4" aria-hidden="true" /> Sent</> : "Submit Speaking Enquiry"}
             </button>
-            <p className="text-xs text-foreground/60">Privacy note: Speaking enquiries are kept strictly confidential and used only to respond to your request.</p>
+            <p className="text-xs text-foreground/60">{privacyNote}</p>
           </form>
         )}
       </div>

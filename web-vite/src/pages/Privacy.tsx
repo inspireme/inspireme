@@ -23,8 +23,9 @@ export default function Privacy() {
           <p className="mt-3 leading-7 text-foreground/70">We use the information you submit to review and respond to your enquiry and to communicate with you about the request.</p>
         </section>
         <section>
-          <h2 className="text-2xl font-normal">Storage</h2>
+          <h2 className="text-2xl font-normal">Storage and email delivery</h2>
           <p className="mt-3 leading-7 text-foreground/70">Enquiry information is stored in our Supabase database and is accessible to authorised account users for handling enquiries.</p>
+          <p className="mt-3 leading-7 text-foreground/70">Trusted third-party service providers may process this information on our behalf, only to store it and to deliver it to us by email. We currently use Supabase for storage and Resend for email delivery.</p>
         </section>
         <section>
           <h2 className="text-2xl font-normal">Access or deletion requests</h2>
