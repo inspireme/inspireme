@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Briefcase, Camera, CirclePlay } from "lucide-react";
+import { siteConfig } from "@/lib/site-config";
 
 const navigation = [
   { label: "Home", href: "/" },
@@ -17,6 +18,12 @@ const programs = [
   "Running Training",
   "Mindset Coaching",
 ];
+
+const socials = [
+  { label: "Instagram", href: siteConfig.socials.instagram, Icon: Camera },
+  { label: "LinkedIn", href: siteConfig.socials.linkedin, Icon: Briefcase },
+  { label: "YouTube", href: siteConfig.socials.youtube, Icon: CirclePlay },
+].filter((social) => social.href);
 
 export default function Footer() {
   return (
@@ -82,49 +89,34 @@ export default function Footer() {
             >
               hello@inspiremecoaching.com
             </a>
-            {/* TODO: replace with the real WhatsApp number */}
-            <a
-              href="https://wa.me/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-primary"
-            >
-              WhatsApp
-            </a>
+            {siteConfig.whatsapp && (
+              <a
+                href={siteConfig.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-primary"
+              >
+                WhatsApp
+              </a>
+            )}
           </div>
 
-          <div className="mt-5 flex items-center gap-3">
-            {/* TODO: replace with the real Instagram URL */}
-            <a
-              href="https://instagram.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-              className="text-background/80 transition-colors hover:text-primary"
-            >
-              <Camera className="size-5" />
-            </a>
-            {/* TODO: replace with the real LinkedIn URL */}
-            <a
-              href="https://linkedin.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="text-background/80 transition-colors hover:text-primary"
-            >
-              <Briefcase className="size-5" />
-            </a>
-            {/* TODO: replace with the real YouTube URL */}
-            <a
-              href="https://youtube.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="YouTube"
-              className="text-background/80 transition-colors hover:text-primary"
-            >
-              <CirclePlay className="size-5" />
-            </a>
-          </div>
+          {socials.length > 0 && (
+            <div className="mt-5 flex items-center gap-3">
+              {socials.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="text-background/80 transition-colors hover:text-primary"
+                >
+                  <Icon className="size-5" />
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 

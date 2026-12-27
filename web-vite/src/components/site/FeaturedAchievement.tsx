@@ -1,10 +1,30 @@
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import FadeUp from "@/components/motion/FadeUp";
-import CountUp from "@/components/motion/CountUp";
 import ParallaxImage from "@/components/motion/ParallaxImage";
+import { getFeaturedAchievement, type Achievement } from "@/lib/data/achievements";
 
 export default function FeaturedAchievement() {
+  const [achievement, setAchievement] = useState<Achievement | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    void getFeaturedAchievement().then((item) => {
+      if (active) setAchievement(item);
+    });
+    return () => { active = false; };
+  }, []);
+
+  if (!achievement) return null;
+
+  const summary = achievement.subtitle || achievement.story;
+  const facts = [
+    { label: "Result", value: achievement.distance_or_result },
+    { label: "Location", value: achievement.location },
+    { label: "Date", value: achievement.date_label },
+  ].filter((fact) => fact.value);
+
   return (
     <FadeUp as="section" className="bg-background py-16 text-foreground md:py-24">
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-6 lg:grid-cols-12 lg:gap-16">
@@ -13,34 +33,20 @@ export default function FeaturedAchievement() {
             Featured Achievement
           </p>
           <h2 className="[font-family:var(--font-display),Georgia,serif] text-3xl font-medium leading-[34px] md:text-[40px] md:leading-[48px]">
-            Self-Supported 100 km Dubai Run
+            {achievement.title}
           </h2>
-          <p className="text-lg leading-7 text-foreground/60">
-            One hundred kilometers across open Dubai roads—no support crew, no pace car, only deliberate preparation and steady presence through every kilometer.
-          </p>
+          {summary && <p className="text-lg leading-7 text-foreground/60">{summary}</p>}
 
-          <div className="grid grid-cols-2 gap-4 border-y border-border/60 py-6 sm:grid-cols-4">
-            <div className="flex flex-col gap-1">
-              <CountUp value={100} suffix=" km" className="[font-family:var(--font-display),Georgia,serif] tabular-nums text-[28px] font-medium leading-9" />
-              <span className="text-xs font-semibold uppercase tracking-[0.8px] text-foreground/60">Distance</span>
+          {facts.length > 0 && (
+            <div className="grid grid-cols-2 gap-4 border-y border-border/60 py-6 sm:grid-cols-3">
+              {facts.map((fact) => (
+                <div key={fact.label} className="flex flex-col gap-1">
+                  <span className="[font-family:var(--font-display),Georgia,serif] text-[28px] font-medium leading-9">{fact.value}</span>
+                  <span className="text-xs font-semibold uppercase tracking-[0.8px] text-foreground/60">{fact.label}</span>
+                </div>
+              ))}
             </div>
-            <div className="flex flex-col gap-1">
-              <span className="[font-family:var(--font-display),Georgia,serif] text-[28px] font-medium leading-9">
-                Dubai
-              </span>
-              <span className="text-xs font-semibold uppercase tracking-[0.8px] text-foreground/60">Location</span>
-            </div>
-            <div className="flex flex-col gap-1">
-              {/* TODO: confirm the achievement date */}
-              <span className="[font-family:var(--font-display),Georgia,serif] text-[28px] font-medium leading-9">TBD</span>
-              <span className="text-xs font-semibold uppercase tracking-[0.8px] text-foreground/60">Date</span>
-            </div>
-            <div className="flex flex-col gap-1">
-              {/* TODO: confirm the completion time */}
-              <span className="[font-family:var(--font-display),Georgia,serif] tabular-nums text-[28px] font-medium leading-9">TBD</span>
-              <span className="text-xs font-semibold uppercase tracking-[0.8px] text-foreground/60">Time</span>
-            </div>
-          </div>
+          )}
 
           <div>
             <Link
@@ -56,8 +62,8 @@ export default function FeaturedAchievement() {
         <div className="order-1 lg:col-span-6 lg:order-2">
           <div className="overflow-hidden rounded-md border border-border/60 bg-secondary/20">
             <ParallaxImage
-              src="/images/hero-running.jpg"
-              alt="Runners training outdoors at dawn"
+              src={achievement.image_url || "/images/hero-running.jpg"}
+              alt=""
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
             />

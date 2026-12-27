@@ -63,7 +63,7 @@ export function findBuildEnvProblems(env: Env): string[] {
   return problems
 }
 
-/** Fails the build instead of shipping a site that silently shows sample content. */
+/** Fails the build instead of shipping a site that cannot load its content. */
 export function assertBuildEnv(env: Env): void {
   const problems = findBuildEnvProblems(env)
   if (problems.length === 0) return

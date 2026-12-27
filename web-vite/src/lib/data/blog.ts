@@ -1,5 +1,4 @@
 import { getSupabaseBrowserClient } from '../supabase'
-import { mockBlogPosts } from './mock-content'
 
 export type BlogPost = {
   id: string
@@ -45,32 +44,26 @@ export async function getPublishedBlogPost(slug: string): Promise<BlogPost | nul
 }
 
 export async function getBlogPosts(): Promise<BlogPost[]> {
-  if (!import.meta.env.VITE_SUPABASE_URL || !import.meta.env.VITE_SUPABASE_ANON_KEY) {
-    return mockBlogPosts.filter((post) => post.published)
-  }
   try {
     return await getPublishedBlogPosts()
   } catch (error) {
-    console.warn('Using sample blog content because Supabase is unavailable:', error)
-    return mockBlogPosts.filter((post) => post.published)
+    console.warn('Could not load blog posts:', error)
+    return []
   }
 }
 
 export async function getBlogPostBySlug(slug: string): Promise<BlogPost | null> {
-  if (!import.meta.env.VITE_SUPABASE_URL || !import.meta.env.VITE_SUPABASE_ANON_KEY) {
-    return mockBlogPosts.find((post) => post.published && post.slug === slug) ?? null
-  }
   try {
     return await getPublishedBlogPost(slug)
   } catch (error) {
-    console.warn('Using sample blog content because Supabase is unavailable:', error)
-    return mockBlogPosts.find((post) => post.published && post.slug === slug) ?? null
+    console.warn('Could not load the blog post:', error)
+    return null
   }
 }
 
 export function formatBlogDate(post: Pick<BlogPost, 'published_at' | 'created_at'>): string {
   const date = post.published_at || post.created_at
-  if (!date) return 'Date to be confirmed'
+  if (!date) return 'Undated'
 
   return new Intl.DateTimeFormat('en-US', {
     dateStyle: 'medium',

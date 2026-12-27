@@ -8,6 +8,8 @@ import StoryTeaser from '@/components/site/StoryTeaser'
 import ThreePillars from '@/components/site/ThreePillars'
 import { siteConfig } from '@/lib/site-config'
 
+const socialLinks = Object.values(siteConfig.socials).filter(Boolean)
+
 export default function Home() {
   return (
     <>
@@ -18,7 +20,7 @@ export default function Home() {
           name: siteConfig.name,
           jobTitle: 'Human Potential Coach, Public Speaker, Endurance Runner',
           url: siteConfig.url,
-          sameAs: Object.values(siteConfig.socials),
+          sameAs: socialLinks.length > 0 ? socialLinks : undefined,
         }}
       />
       <JsonLd

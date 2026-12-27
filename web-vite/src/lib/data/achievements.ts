@@ -1,5 +1,4 @@
 import { getSupabaseBrowserClient } from '../supabase'
-import { mockAchievements } from './mock-content'
 
 export const achievementCategories = ['speaking', 'running', 'certificates'] as const
 export type AchievementCategory = (typeof achievementCategories)[number]
@@ -24,9 +23,6 @@ export type Achievement = {
 export async function getAchievements(
   category?: AchievementCategory,
 ): Promise<Achievement[]> {
-  if (!import.meta.env.VITE_SUPABASE_URL || !import.meta.env.VITE_SUPABASE_ANON_KEY) {
-    return mockAchievements.filter((item) => !category || item.category === category)
-  }
   try {
     let query = getSupabaseBrowserClient()
       .from('achievements')
@@ -40,19 +36,14 @@ export async function getAchievements(
 
     const { data, error } = await query
     if (error) throw error
-    return data?.length
-      ? (data as Achievement[])
-      : mockAchievements.filter((item) => !category || item.category === category)
+    return (data ?? []) as Achievement[]
   } catch (error) {
-    console.warn('Using sample achievements because Supabase is unavailable:', error)
-    return mockAchievements.filter((item) => !category || item.category === category)
+    console.warn('Could not load achievements:', error)
+    return []
   }
 }
 
 export async function getFeaturedAchievement(): Promise<Achievement | null> {
-  if (!import.meta.env.VITE_SUPABASE_URL || !import.meta.env.VITE_SUPABASE_ANON_KEY) {
-    return mockAchievements.find((item) => item.is_featured) ?? null
-  }
   try {
     const supabase = getSupabaseBrowserClient()
     const { data, error } = await supabase
@@ -63,9 +54,9 @@ export async function getFeaturedAchievement(): Promise<Achievement | null> {
       .limit(1)
       .maybeSingle()
     if (error) throw error
-    return (data as Achievement | null) ?? mockAchievements.find((item) => item.is_featured) ?? null
+    return (data as Achievement | null) ?? null
   } catch (error) {
-    console.warn('Using sample featured achievement because Supabase is unavailable:', error)
-    return mockAchievements.find((item) => item.is_featured) ?? null
+    console.warn('Could not load the featured achievement:', error)
+    return null
   }
 }

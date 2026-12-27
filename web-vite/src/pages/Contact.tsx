@@ -22,7 +22,7 @@ export default function Contact() {
       <div className="mx-auto max-w-7xl px-6"><div className="max-w-3xl">
         <p className="text-xs font-semibold uppercase tracking-[0.8px] text-foreground/60">Media &amp; Contact</p>
         <h1 className="mt-4 font-display text-[32px] font-medium leading-[38px] md:text-[56px] md:leading-[64px]">Start a conversation, invite a talk, or listen in.</h1>
-        <p className="mt-4 text-lg leading-7 text-foreground/60">Explore recent interviews and podcasts, connect on social channels, or send a direct message. Enquiries are answered within 24 hours.</p>
+        <p className="mt-4 text-lg leading-7 text-foreground/60">Send a direct message about coaching, talks, or media. Enquiries are answered within 24 hours.</p>
       </div></div>
     </header>
     <section className="bg-[#EAE5DA]/40 py-16 md:py-24">
