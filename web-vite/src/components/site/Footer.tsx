@@ -85,10 +85,10 @@ export default function Footer() {
           <div className="mt-4 flex flex-col gap-2 text-sm text-background/80">
             {/* TODO: replace with the real email address */}
             <a
-              href="mailto:hello@inspiremecoaching.com"
+              href="mailto:inspiremecc@gmail.com"
               className="transition-colors hover:text-primary"
             >
-              hello@inspiremecoaching.com
+              inspiremecc@gmail.com
             </a>
             {siteConfig.whatsapp && (
               <a

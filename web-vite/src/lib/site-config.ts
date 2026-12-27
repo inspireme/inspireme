@@ -16,7 +16,7 @@ export const siteConfig = {
     'Your potential is greater than your current limitations. Human Potential Coach, Public Speaker and Endurance Runner.',
   url: siteUrl.replace(/\/+$/, ''),
   ogImage: '/images/og-default.jpg',
-  email: 'hello@inspiremecoaching.com',
+  email: 'inspiremecc@gmail.com',
   whatsapp: links.whatsapp,
   socials: {
     instagram: links.instagram,

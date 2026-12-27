@@ -17,8 +17,8 @@ export default function ContactDetails({ mediaItems }: { mediaItems: MediaItem[]
         <h2 className="[font-family:var(--font-display),Georgia,serif] mt-2 text-[28px] font-medium leading-9">Reach Out Directly</h2>
         <div className="mt-6 flex flex-col gap-4">
           {/* TODO: replace placeholder email */}
-          <a href="mailto:hello@inspiremecoaching.com" className="flex items-center gap-3 text-base hover:text-primary">
-            <Mail className="size-5 text-foreground/60" /> hello@inspiremecoaching.com
+          <a href="mailto:inspiremecc@gmail.com" className="flex items-center gap-3 text-base hover:text-primary">
+            <Mail className="size-5 text-foreground/60" /> inspiremecc@gmail.com
           </a>
           {siteConfig.whatsapp && (
             <a href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-base hover:text-primary">
